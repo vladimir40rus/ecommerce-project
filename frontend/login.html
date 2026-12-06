@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/login.css">
+    <link rel="stylesheet" href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css">
+    <link rel="shortcut icon" href="image/ava.jpg">
+    <title>Вход в аккаунт</title>
+</head>
+<body>
+    <div class="wrapper">
+        <form id="loginForm">
+            <h1>Вход</h1>
+            
+            <div class="input-box">
+                <i class='bx bxs-envelope'></i>
+                <input type="email" id="email" placeholder="Email" required>
+            </div>
+
+            <div class="input-box">
+                <i class='bx bxs-lock-alt'></i>
+                <input type="password" id="password" placeholder="Пароль" required>
+                <i class='bx bx-show password-toggle' id="togglePassword" style="right: 50px; cursor: pointer;"></i>
+            </div>
+
+            <div id="errorMessage" style="color: #ff6b6b; text-align: center; margin-bottom: 15px; display: none; font-size: 14px;">
+                ⚠️ Неверный email или пароль
+            </div>
+
+            <div class="remember">
+                <label>
+                    <input type="checkbox" id="rememberMe"> Запомнить меня
+                </label>
+                <a href="forgot-password.html">Забыли пароль?</a>
+            </div>
+
+            <button type="submit" class="btn" id="loginBtn">Вход</button>
+            
+            <div class="register-link">
+                <p>Аккаунт еще не создан? <a href="register.html">Регистрация</a></p>
+            </div>
+        </form>
+    </div>
+
+    <script>
+        // ============================================
+        // ГЛАЗ ДЛЯ ПОКАЗА/СКРЫТИЯ ПАРОЛЯ
+        // ============================================
+        const togglePassword = document.getElementById('togglePassword');
+        const passwordInput = document.getElementById('password');
+        
+        togglePassword.addEventListener('click', function() {
+            const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+            passwordInput.setAttribute('type', type);
+            this.classList.toggle('bx-show');
+            this.classList.toggle('bx-hide');
+        });
+
+        // ============================================
+        // ОСТАЛЬНОЙ КОД ЛОГИНА
+        // ============================================
+        const API_BASE_URL = 'http://127.0.0.1:8000';
+        const loginForm = document.getElementById('loginForm');
+        const emailInput = document.getElementById('email');
+        const errorMessage = document.getElementById('errorMessage');
+        const loginBtn = document.getElementById('loginBtn');
+        const rememberMe = document.getElementById('rememberMe');
+
+        loginForm.addEventListener('submit', async (event) => {
+            event.preventDefault();
+
+            const email = emailInput.value.trim();
+            const password = passwordInput.value.trim();
+
+            if (!email || !password) {
+                showError('Пожалуйста, заполните все поля');
+                return;
+            }
+
+            loginBtn.textContent = '⏳ Загрузка...';
+            loginBtn.disabled = true;
+            hideError();
+
+            try {
+                const formData = new URLSearchParams();
+                formData.append('username', email);
+                formData.append('password', password);
+
+                const response = await fetch(`${API_BASE_URL}/users/token`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/x-www-form-urlencoded',
+                    },
+                    body: formData
+                });
+
+                const data = await response.json();
+
+                if (response.ok) {
+                    console.log('✅ Успешный вход:', data);
+
+                    if (data.access_token) {
+                        const storage = rememberMe.checked ? localStorage : sessionStorage;
+                        storage.setItem('access_token', data.access_token);
+                        
+                        if (data.refresh_token) {
+                            storage.setItem('refresh_token', data.refresh_token);
+                        }
+                        
+                        // Декодируем JWT
+                        const payload = parseJwt(data.access_token);
+                        if (payload) {
+                            const userData = {
+                                email: payload.sub,
+                                role: payload.role,
+                                id: payload.id
+                            };
+                            storage.setItem('user', JSON.stringify(userData));
+                            if (userData.role) {
+                                storage.setItem('user_role', userData.role);
+                            }
+                        }
+                        
+                        window.location.href = 'index.html';
+                    } else {
+                        showError('Ошибка: токен не получен');
+                    }
+                } else {
+                    console.error('❌ Ошибка входа:', data);
+                    showError(data.detail || 'Неверный email или пароль');
+                }
+
+            } catch (error) {
+                console.error('❌ Ошибка соединения:', error);
+                showError('Ошибка соединения с сервером. Проверьте, запущен ли бэкенд.');
+            } finally {
+                loginBtn.textContent = 'Вход';
+                loginBtn.disabled = false;
+            }
+        });
+
+        function parseJwt(token) {
+            try {
+                const base64Url = token.split('.')[1];
+                const base64 = base64Url.replace(/-/g, '+').replace(/_/g, '/');
+                const jsonPayload = decodeURIComponent(
+                    atob(base64)
+                        .split('')
+                        .map(c => '%' + ('00' + c.charCodeAt(0).toString(16)).slice(-2))
+                        .join('')
+                );
+                return JSON.parse(jsonPayload);
+            } catch (e) {
+                console.error('Ошибка парсинга JWT:', e);
+                return null;
+            }
+        }
+
+        function showError(message) {
+            errorMessage.textContent = '⚠️ ' + message;
+            errorMessage.style.display = 'block';
+        }
+
+        function hideError() {
+            errorMessage.style.display = 'none';
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const token = localStorage.getItem('access_token') || sessionStorage.getItem('access_token');
+            if (token) {
+                const payload = parseJwt(token);
+                if (payload && payload.exp && payload.exp > Date.now() / 1000) {
+                    window.location.href = 'index.html';
+                }
+            }
+            console.log('🚀 Страница логина загружена');
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,786 @@
+/* ============================================
+   APPLE.CSS - Стили для страницы каталога Apple
+   ============================================ */
+
+/* Главный контейнер страницы */
+.apple-page {
+    padding: 40px 0;
+    background: #f8f9fa;
+    min-height: 100vh;
+}
+
+/* Контейнер с ограничением ширины */
+.apple-container {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* ============================================
+   ЗАГОЛОВОК СТРАНИЦЫ
+   ============================================ */
+
+/* Блок с заголовком и счётчиком */
+.apple-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+/* Заголовок каталога */
+.apple-title {
+    font-size: 32px;
+    font-weight: 700;
+    color: #1a1a2e;
+    margin: 0;
+}
+
+/* Выделение слова "Apple" в заголовке */
+.apple-title span {
+    color: #007aff;
+    background: linear-gradient(135deg, #007aff, #5856d6);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+/* Счётчик товаров */
+.apple-count {
+    font-size: 16px;
+    color: #666;
+    background: white;
+    padding: 8px 20px;
+    border-radius: 20px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+/* ============================================
+   СЕТКА КАРТОЧЕК ТОВАРОВ
+   ============================================ */
+
+/* Грид-контейнер для карточек */
+.apple-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 25px;
+    margin-bottom: 30px;
+}
+
+/* ============================================
+   КАРТОЧКА ТОВАРА
+   ============================================ */
+
+/* Карточка товара */
+.apple-card {
+    background: white;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+    transition: all 0.3s ease;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Эффект при наведении на карточку */
+.apple-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+}
+
+/* Изображение товара */
+.apple-card-image {
+    width: 100%;
+    aspect-ratio: 1 / 1;      /* квадрат — идеально для PNG */
+    object-fit: contain;       /* НЕ обрезает, вписывает целиком */
+    background: #f8f9fa;       /* светлый фон для прозрачных PNG */
+    padding: 15px;             /* отступ от краёв */
+    transition: transform 0.3s ease;
+}
+
+/* Эффект увеличения изображения при наведении на карточку */
+.apple-card:hover .apple-card-image {
+    transform: scale(1.03);
+}
+
+/* Тело карточки (информация о товаре) */
+.apple-card-body {
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+/* Название товара */
+.apple-card-name {
+    font-size: 18px;
+    font-weight: 700;
+    color: #1a1a2e;
+    margin: 0 0 8px 0;
+    line-height: 1.3;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+/* Описание товара */
+.apple-card-description {
+    font-size: 14px;
+    color: #666;
+    margin: 0 0 15px 0;
+    line-height: 1.5;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    flex: 1;
+}
+
+/* Мета-информация (цена + наличие) */
+.apple-card-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+/* Цена товара */
+.apple-card-price {
+    font-size: 22px;
+    font-weight: 700;
+    color: #1a1a2e;
+}
+
+/* Символ валюты */
+.currency {
+    font-size: 16px;
+    color: #666;
+}
+
+/* Статус наличия */
+.apple-card-stock {
+    font-size: 13px;
+}
+
+/* В наличии - зелёный */
+.in-stock {
+    color: #34c759;
+    font-weight: 500;
+}
+
+/* Нет в наличии - красный */
+.out-of-stock {
+    color: #ff3b30;
+    font-weight: 500;
+}
+
+/* ============================================
+   КНОПКИ КАРТОЧКИ
+   ============================================ */
+
+/* Блок с кнопками действий */
+.apple-card-actions {
+    margin-top: auto;
+}
+
+/* Кнопка "Купить" */
+.apple-btn-primary {
+    width: 100%;
+    padding: 12px;
+    background: #007aff;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+/* Эффект при наведении на кнопку */
+.apple-btn-primary:hover:not(:disabled) {
+    background: #0056b3;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(0, 122, 255, 0.3);
+}
+
+/* Отключённая кнопка (нет в наличии) */
+.apple-btn-primary:disabled {
+    background: #ccc;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
+
+/* ============================================
+   СОСТОЯНИЯ ЗАГРУЗКИ И ОШИБОК
+   ============================================ */
+
+/* Блок загрузки */
+.apple-loading {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 60px 20px;
+    grid-column: 1/-1;
+}
+
+/* Спиннер загрузки */
+.apple-spinner {
+    width: 50px;
+    height: 50px;
+    border: 4px solid #e8ecf1;
+    border-top-color: #007aff;
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+}
+
+/* Анимация вращения спиннера */
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+/* Текст загрузки */
+.apple-loading-text {
+    margin-top: 15px;
+    color: #666;
+    font-size: 16px;
+}
+
+/* Блок "Товары не найдены" */
+.apple-empty {
+    text-align: center;
+    padding: 60px 20px;
+    grid-column: 1/-1;
+}
+
+/* Иконка пустого состояния */
+.apple-empty-icon {
+    font-size: 64px;
+    display: block;
+    margin-bottom: 20px;
+}
+
+/* Текст пустого состояния */
+.apple-empty-text {
+    font-size: 18px;
+    color: #666;
+    margin: 0;
+}
+
+/* Блок ошибки */
+.apple-error {
+    text-align: center;
+    padding: 60px 20px;
+    grid-column: 1/-1;
+}
+
+/* Текст ошибки */
+.apple-error-text {
+    font-size: 18px;
+    color: #ff3b30;
+    margin: 0;
+}
+
+/* ============================================
+   ПАГИНАЦИЯ
+   ============================================ */
+
+/* Контейнер пагинации */
+.pagination-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    margin-top: 40px;
+    padding: 20px 0;
+    flex-wrap: wrap;
+}
+
+/* Кнопки пагинации (Назад/Вперёд) */
+.pagination-container button {
+    padding: 10px 20px;
+    background: #007aff;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: all 0.3s ease;
+    font-weight: 500;
+}
+
+/* Эффект при наведении на активную кнопку */
+.pagination-container button:hover:not(:disabled) {
+    background: #0056b3;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 122, 255, 0.3);
+}
+
+/* Отключённые кнопки (на первой/последней странице) */
+.pagination-container button:disabled {
+    background: #ccc;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
+
+/* Информация о текущей странице */
+.pagination-container .page-info {
+    font-size: 16px;
+    color: #333;
+    padding: 8px 16px;
+    background: #f5f5f5;
+    border-radius: 8px;
+    min-width: 120px;
+    text-align: center;
+}
+
+/* Выбор количества товаров на странице */
+.pagination-container .page-size-select {
+    padding: 8px 12px;
+    border-radius: 8px;
+    border: 2px solid #007aff;
+    font-size: 14px;
+    background: white;
+    cursor: pointer;
+    outline: none;
+    transition: all 0.3s ease;
+}
+
+/* Фокус на селекте */
+.pagination-container .page-size-select:focus {
+    border-color: #0056b3;
+    box-shadow: 0 0 0 3px rgba(0, 122, 255, 0.2);
+}
+
+/* Общая информация о количестве товаров */
+.pagination-container .total-info {
+    font-size: 14px;
+    color: #666;
+}
+
+/* ============================================
+   АДАПТИВНОСТЬ (МОБИЛЬНЫЕ УСТРОЙСТВА)
+   ============================================ */
+
+/* Планшеты и маленькие экраны */
+@media (max-width: 768px) {
+    .apple-card-image {
+        /* aspect-ratio 1/1 сохраняется, height убираем */
+        padding: 10px;
+    }
+}
+
+/* Телефоны */
+@media (max-width: 480px) {
+    .apple-card-image {
+        padding: 8px;
+    }
+}
+
+    .apple-title {
+        font-size: 26px;
+    }
+
+    .apple-grid {
+        grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+        gap: 15px;
+    }
+
+    .apple-card-image {
+        height: 160px;
+    }
+
+    .apple-card-body {
+        padding: 15px;
+    }
+
+    .apple-card-name {
+        font-size: 16px;
+    }
+
+    .apple-card-price {
+        font-size: 18px;
+    }
+
+    .apple-btn-primary {
+        padding: 10px;
+        font-size: 14px;
+    }
+
+    /* Адаптив пагинации */
+    .pagination-container {
+        gap: 10px;
+    }
+    
+    .pagination-container button {
+        padding: 8px 15px;
+        font-size: 13px;
+    }
+    
+    .pagination-container .page-info {
+        font-size: 14px;
+        padding: 6px 12px;
+        min-width: 100px;
+    }
+
+    .pagination-container .page-size-select {
+        padding: 6px 10px;
+        font-size: 13px;
+    }
+}
+
+/* Маленькие телефоны */
+@media (max-width: 480px) {
+    .apple-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+    }
+
+    .apple-card-image {
+        height: 140px;
+    }
+
+    .apple-card-body {
+        padding: 12px;
+    }
+
+    .apple-card-name {
+        font-size: 14px;
+    }
+
+    .apple-card-description {
+        font-size: 12px;
+        -webkit-line-clamp: 1;
+    }
+
+    .apple-card-price {
+        font-size: 16px;
+    }
+
+    .apple-card-stock {
+        font-size: 11px;
+    }
+
+    .apple-btn-primary {
+        padding: 8px;
+        font-size: 12px;
+    }
+
+    .apple-title {
+        font-size: 22px;
+    }
+
+    .apple-count {
+        font-size: 13px;
+        padding: 5px 15px;
+    }
+
+    /* Пагинация на маленьких экранах */
+    .pagination-container {
+        gap: 8px;
+    }
+    
+    .pagination-container button {
+        padding: 6px 12px;
+        font-size: 12px;
+    }
+    
+    .pagination-container .page-info {
+        font-size: 12px;
+        padding: 4px 10px;
+        min-width: 80px;
+    }
+
+    .pagination-container .total-info {
+        font-size: 12px;
+    }
+}
+/* ============================================
+   ДОПОЛНИТЕЛЬНЫЕ СТИЛИ ДЛЯ КНОПОК
+   ============================================ */
+
+/* Кнопка "Войти для покупки" */
+.apple-btn-login {
+    display: block;
+    width: 100%;
+    padding: 12px;
+    background: #f39c12;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-align: center;
+    text-decoration: none;
+}
+
+.apple-btn-login:hover {
+    background: #e67e22;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(243, 156, 18, 0.3);
+}
+
+/* Сообщение для продавцов */
+.seller-message {
+    text-align: center;
+    padding: 10px;
+    color: #999;
+    font-size: 14px;
+    border: 2px dashed #e8ecf1;
+    border-radius: 10px;
+    background: #fafafa;
+}
+
+/* ============================================
+   ПАНЕЛЬ ФИЛЬТРОВ
+   ============================================ */
+
+.catalog-filters {
+    background: #fff;
+    border-radius: 16px;
+    padding: 20px;
+    margin-bottom: 25px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: center;
+}
+
+.catalog-filters input,
+.catalog-filters select {
+    padding: 10px 15px;
+    border: 2px solid #e8ecf1;
+    border-radius: 10px;
+    font-size: 14px;
+    font-family: inherit;
+    transition: border-color 0.3s;
+    outline: none;
+    background: #fff;
+    color: #333;
+}
+
+.catalog-filters input:focus,
+.catalog-filters select:focus {
+    border-color: #007aff;
+}
+
+.catalog-filters input::placeholder {
+    color: #aaa;
+}
+
+/* Поиск — широкое поле */
+.catalog-filters #searchInput {
+    flex: 1 1 260px;
+    min-width: 200px;
+}
+
+/* Цена от / до — узкие поля */
+.catalog-filters #minPrice,
+.catalog-filters #maxPrice {
+    width: 110px;
+    flex-shrink: 0;
+}
+
+/* Наличие */
+.catalog-filters #inStockSelect {
+    width: 180px;
+    flex-shrink: 0;
+    cursor: pointer;
+}
+
+/* Кнопки */
+.catalog-filters button {
+    padding: 10px 22px;
+    border: none;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    white-space: nowrap;
+}
+
+.catalog-filters .btn-search {
+    background: #007aff;
+    color: #fff;
+}
+
+.catalog-filters .btn-search:hover {
+    background: #0056b3;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 122, 255, 0.3);
+}
+
+.catalog-filters .btn-reset {
+    background: #f0f2f5;
+    color: #333;
+}
+
+.catalog-filters .btn-reset:hover {
+    background: #e1e5eb;
+    transform: translateY(-2px);
+}
+
+/* Активный фильтр — счётчик */
+.active-filters {
+    width: 100%;
+    margin-top: 8px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    font-size: 13px;
+    color: #666;
+}
+
+.active-filter-tag {
+    background: #e3f2fd;
+    color: #007aff;
+    padding: 4px 12px;
+    border-radius: 16px;
+    font-weight: 500;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.active-filter-tag button {
+    background: transparent;
+    border: none;
+    color: #007aff;
+    cursor: pointer;
+    font-size: 14px;
+    padding: 0;
+    line-height: 1;
+    font-weight: 700;
+}
+
+.active-filter-tag button:hover {
+    color: #ff3b30;
+}
+
+/* ===== АДАПТИВ ===== */
+@media (max-width: 768px) {
+    .catalog-filters {
+        padding: 15px;
+    }
+
+    .catalog-filters #searchInput {
+        flex: 1 1 100%;
+    }
+
+    .catalog-filters #minPrice,
+    .catalog-filters #maxPrice {
+        flex: 1;
+        width: auto;
+    }
+
+    .catalog-filters #inStockSelect {
+        flex: 1;
+        width: auto;
+    }
+
+    .catalog-filters button {
+        flex: 1;
+    }
+}
+
+/* ============================================
+   КЛИКАБЕЛЬНАЯ КАРТОЧКА ТОВАРА
+   ============================================ */
+
+/* Ссылка вокруг картинки */
+.apple-card-image-link {
+    display: block;
+    text-decoration: none;
+    color: inherit;
+    overflow: hidden;
+}
+
+/* Ссылка вокруг названия */
+.apple-card-name-link {
+    display: block;
+    text-decoration: none;
+    color: inherit;
+}
+
+/* Название меняет цвет при наведении */
+.apple-card-name-link:hover .apple-card-name {
+    color: #007aff;
+    transition: color 0.3s;
+}
+
+/* ============================================
+   ЗВЁЗДЫ РЕЙТИНГА В КАРТОЧКЕ ТОВАРА
+   ============================================ */
+
+.apple-card-rating {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 10px;
+    font-size: 13px;
+    color: #666;
+    flex-wrap: wrap;
+}
+
+.apple-card-rating .stars {
+    display: inline-flex;
+    align-items: center;
+    gap: 1px;
+}
+
+.apple-card-rating .stars svg {
+    width: 14px;
+    height: 14px;
+    flex-shrink: 0;
+}
+
+.apple-card-rating-value {
+    font-weight: 700;
+    color: #1a1a2e;
+    font-size: 13px;
+}
+
+.apple-card-rating-count {
+    color: #999;
+    font-size: 12px;
+}
+
+/* Нет отзывов — серый текст */
+.apple-card-rating-empty {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 10px;
+    font-size: 12px;
+    color: #bbb;
+}
+
+/* На мобильных — чуть меньше */
+@media (max-width: 480px) {
+    .apple-card-rating .stars svg {
+        width: 12px;
+        height: 12px;
+    }
+
+    .apple-card-rating,
+    .apple-card-rating-value {
+        font-size: 12px;
+    }
+
+    .apple-card-rating-count {
+        font-size: 11px;
+    }
+}

@@ -1,0 +1,17 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+backend/.venv/
+
+# База данных
+*.db
+*.sqlite3
+
+# Окружение
+.env
+
+# Mac
+.DS_Store

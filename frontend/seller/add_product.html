@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Добавить товар</title>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;700&family=Mulish:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/apple.css">
+    <link rel="shortcut icon" href="../image/ava.jpg">
+    <style>
+        .product-form-page { padding: 40px 0; background: #f8f9fa; min-height: 100vh; }
+        .product-form-container { max-width: 600px; margin: 0 auto; padding: 0 20px; }
+        .product-form-card { background: white; border-radius: 16px; padding: 35px; box-shadow: 0 4px 20px rgba(0,0,0,0.06); }
+        .product-form-card h1 { font-size: 28px; font-weight: 700; color: #1a1a2e; margin-bottom: 5px; }
+        .product-form-card .subtitle { color: #999; margin-bottom: 25px; }
+        .form-group { margin-bottom: 20px; }
+        .form-group label { display: block; font-weight: 600; color: #333; margin-bottom: 5px; font-size: 14px; }
+        .form-group input, .form-group textarea, .form-group select {
+            width: 100%; padding: 12px 15px; border: 2px solid #e8ecf1; border-radius: 10px;
+            font-size: 16px; transition: border-color 0.3s; font-family: inherit;
+        }
+        .form-group input:focus, .form-group textarea:focus, .form-group select:focus {
+            border-color: #3498db; outline: none;
+        }
+        .form-group textarea { resize: vertical; min-height: 80px; }
+        .form-group .hint { font-size: 12px; color: #999; margin-top: 4px; }
+        .form-group .image-preview { margin-top: 10px; max-width: 200px; border-radius: 10px; overflow: hidden; border: 2px solid #e8ecf1; display: none; }
+        .form-group .image-preview img { width: 100%; height: auto; display: block; }
+        .form-group .image-preview.show { display: block; }
+        .form-actions { display: flex; gap: 15px; margin-top: 25px; }
+        .form-actions .btn { padding: 12px 35px; border: none; border-radius: 10px; font-size: 16px; font-weight: 600; cursor: pointer; transition: all 0.3s; text-decoration: none; text-align: center; }
+        .btn-submit { background: #2ecc71; color: white; }
+        .btn-submit:hover { background: #27ae60; transform: translateY(-2px); box-shadow: 0 4px 15px rgba(46, 204, 113, 0.3); }
+        .btn-submit:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
+        .btn-cancel { background: #e8ecf1; color: #333; }
+        .btn-cancel:hover { background: #d5d9e0; }
+        .message { padding: 12px 15px; border-radius: 10px; margin-bottom: 15px; display: none; }
+        .message.success { display: block; background: #d5f5e3; color: #1a7a42; border: 1px solid #a9dfbf; }
+        .message.error { display: block; background: #fadbd8; color: #922b21; border: 1px solid #f5b7b1; }
+        @media (max-width: 480px) {
+            .product-form-card { padding: 20px; }
+            .form-actions { flex-direction: column; }
+            .form-actions .btn { width: 100%; }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="header_container">
+            <nav class="header_nav">
+                <img src="../image/logo6.jpg" alt="Логотип" width="200" height="70">
+                <ul class="header_list">
+                    <li class="header__list-item">
+                        <a class="header__list-link" href="../index.html">Home</a>
+                    </li>
+                    <li class="header__list-item">
+                        <a class="header__list-link" href="../apple.html">Apple</a>
+                    </li>
+                    <li class="header__list-item">
+                        <a class="header__list-link" href="../samsung.html">Samsung</a>
+                    </li>
+                    <li class="header__list-item">
+                        <a class="header__list-link" href="../xiaomi.html">Xiaomi</a>
+                    </li>
+
+                    <!-- Только для продавца -->
+                    <li class="header__list-item" id="sellerMenuItem" style="display:none;">
+                        <a class="header__list-link" href="dashboard.html">📦 Мои товары</a>
+                    </li>
+
+                    <!-- Только для админа -->
+                    <li class="header__list-item" id="adminMenuItem" style="display:none;">
+                        <a class="header__list-link" href="../admin/dashboard.html">⚙️ Админ-панель</a>
+                    </li>
+
+                    <!-- Только для покупателя -->
+                    <li class="header__list-item" id="cartMenuItem" style="display:none;">
+                        <a class="header__list-link" href="../cart.html">
+                            🛒 Корзина <span id="cartBadge" style="display:none; background:#ff3b30; color:#fff; font-size:11px; padding:2px 7px; border-radius:10px; margin-left:4px; font-weight:700;"></span>
+                        </a>
+                    </li>
+
+                    <li class="header__list-item" id="ordersMenuItem" style="display:none;">
+                        <a class="header__list-link" href="../orders.html">
+                            📋 Мои заказы <span id="ordersBadge" style="display:none; color:#fff; font-size:11px; padding:2px 7px; border-radius:10px; margin-left:4px; font-weight:700;"></span>
+                        </a>
+                    </li>
+                </ul>
+                <div id="authSection">
+                    <a class="header__button" href="../login.html">АВТОРИЗАЦИЯ</a>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <main class="product-form-page">
+        <div class="product-form-container">
+            <div class="product-form-card">
+                <h1>➕ Добавить товар</h1>
+                <p class="subtitle">Заполните информацию о новом товаре</p>
+
+                <div id="message" class="message"></div>
+
+                <form id="addProductForm" enctype="multipart/form-data">
+                    <div class="form-group">
+                        <label for="name">Название товара *</label>
+                        <input type="text" id="name" name="name" required placeholder="Например: iPhone 15 Pro">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="description">Описание</label>
+                        <textarea id="description" name="description" placeholder="Краткое описание товара"></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="price">Цена (₽) *</label>
+                        <input type="number" id="price" name="price" required placeholder="1000" step="0.01" min="0">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="stock">Количество на складе *</label>
+                        <input type="number" id="stock" name="stock" required placeholder="10" min="0">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="category_id">Категория *</label>
+                        <select id="category_id" name="category_id" required>
+                            <option value="">Выберите категорию</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="image">Изображение товара</label>
+                        <input type="file" id="image" name="image" accept="image/*">
+                        <div class="hint">Поддерживаются JPG, PNG, WebP. Максимум 2 МБ</div>
+                        <div class="image-preview" id="imagePreview">
+                            <img id="previewImg" src="#" alt="Превью">
+                        </div>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-submit" id="submitBtn">✅ Добавить товар</button>
+                        <a href="dashboard.html" class="btn btn-cancel">Отмена</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <script src="../js/auth.js"></script>
+    <script>
+        // ⚠️ НЕ ОБЪЯВЛЯЕМ API_BASE_URL - она уже есть в auth.js
+
+        const form = document.getElementById('addProductForm');
+        const message = document.getElementById('message');
+        const submitBtn = document.getElementById('submitBtn');
+        const categorySelect = document.getElementById('category_id');
+        const imageInput = document.getElementById('image');
+        const previewContainer = document.getElementById('imagePreview');
+        const previewImg = document.getElementById('previewImg');
+
+        async function loadCategories() {
+            try {
+                const response = await fetch(`${API_BASE_URL}/categories/`);
+                if (!response.ok) throw new Error('Ошибка загрузки категорий');
+                const categories = await response.json();
+
+                categories.forEach(cat => {
+                    const option = document.createElement('option');
+                    option.value = cat.id;
+                    option.textContent = cat.name;
+                    categorySelect.appendChild(option);
+                });
+            } catch (error) {
+                console.error('❌ Ошибка загрузки категорий:', error);
+            }
+        }
+
+        imageInput.addEventListener('change', function(e) {
+            const file = this.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    previewImg.src = e.target.result;
+                    previewContainer.classList.add('show');
+                };
+                reader.readAsDataURL(file);
+            } else {
+                previewContainer.classList.remove('show');
+            }
+        });
+
+        form.addEventListener('submit', async function(e) {
+            e.preventDefault();
+
+            const token = getToken();
+            if (!token) {
+                showMessage('⚠️ Вы не авторизованы. Пожалуйста, войдите как продавец.', 'error');
+                return;
+            }
+
+            const user = getCurrentUser();
+            if (!user || user.role !== 'seller') {
+                showMessage('🚫 Доступ только для продавцов', 'error');
+                return;
+            }
+
+            const formData = new FormData();
+            formData.append('name', document.getElementById('name').value);
+            formData.append('description', document.getElementById('description').value || '');
+            formData.append('price', document.getElementById('price').value);
+            formData.append('stock', document.getElementById('stock').value);
+            formData.append('category_id', document.getElementById('category_id').value);
+            
+            const imageFile = document.getElementById('image').files[0];
+            if (imageFile) {
+                formData.append('image', imageFile);
+            }
+
+            submitBtn.textContent = '⏳ Сохранение...';
+            submitBtn.disabled = true;
+            hideMessage();
+
+            try {
+                const response = await fetch(`${API_BASE_URL}/products/`, {
+                    method: 'POST',
+                    headers: {
+                        'Authorization': `Bearer ${token}`
+                    },
+                    body: formData
+                });
+
+                const data = await response.json();
+
+                if (response.ok) {
+                    showMessage('✅ Товар успешно добавлен!', 'success');
+                    form.reset();
+                    previewContainer.classList.remove('show');
+                    setTimeout(() => {
+                        window.location.href = 'dashboard.html';
+                    }, 1500);
+                } else {
+                    showMessage(`❌ Ошибка: ${data.detail || 'Не удалось добавить товар'}`, 'error');
+                }
+            } catch (error) {
+                console.error('❌ Ошибка:', error);
+                showMessage('❌ Ошибка соединения с сервером', 'error');
+            } finally {
+                submitBtn.textContent = '✅ Добавить товар';
+                submitBtn.disabled = false;
+            }
+        });
+
+        function showMessage(text, type) {
+            message.textContent = text;
+            message.className = 'message ' + type;
+        }
+
+        function hideMessage() {
+            message.className = 'message';
+            message.textContent = '';
+        }
+
+        document.addEventListener('DOMContentLoaded', async () => {
+            console.log('🚀 Страница добавления товара загружена');
+            await initAuth();
+            await loadCategories();
+        });
+    </script>
+</body>
+</html>

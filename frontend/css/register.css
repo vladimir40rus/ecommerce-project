@@ -1,0 +1,391 @@
+/* ============================================
+   REGISTER.CSS - Стили для страницы регистрации
+   ============================================ */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Poppins", sans-serif;
+}
+
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background: url("../image/fon2.jpg");
+    background-size: cover;
+    background-position: center;
+}
+
+/* ============================================
+   КОНТЕЙНЕР ФОРМЫ
+   ============================================ */
+
+.wrapper {
+    width: 440px;
+    background: transparent;
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(20px);
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+    color: #fff;
+    border-radius: 10px;
+    padding: 30px 35px;
+}
+
+/* ============================================
+   ЗАГОЛОВКИ
+   ============================================ */
+
+.wrapper h1 {
+    font-size: 32px;
+    text-align: center;
+    margin-bottom: 5px;
+}
+
+.wrapper .subtitle {
+    text-align: center;
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 14px;
+    margin-bottom: 20px;
+}
+
+/* ============================================
+   ПОЛЯ ВВОДА
+   ============================================ */
+
+.wrapper .input-box {
+    width: 100%;
+    height: 50px;
+    margin: 30px 0;
+    position: relative;
+}
+
+.input-box input {
+    width: 100%;
+    height: 100%;
+    background: transparent;
+    border: none;
+    outline: none;
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    border-radius: 40px;
+    font-size: 16px;
+    color: #fff;
+    padding: 20px 75px 20px 20px;
+}
+
+.input-box input::placeholder {
+    color: #fff;
+}
+
+/* ============================================
+   ИКОНКИ В ПОЛЯХ ВВОДА (ЧЕРНЫЕ)
+   ============================================ */
+
+.input-box i {
+    position: absolute;
+    right: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 20px;
+    color: #000;
+    z-index: 2;
+}
+
+/* ============================================
+   ИКОНКИ В ПОЛЕ "ПОДТВЕРДИТЕ ПАРОЛЬ" (БЕЛЫЕ)
+   ============================================ */
+
+/* Иконка замка в поле "Подтвердите пароль" - белая */
+#confirmPassword ~ i:not(.password-toggle) {
+    color: #fff !important;
+}
+
+/* Если иконка замка стоит перед глазом */
+.input-box:has(#confirmPassword) i:first-of-type {
+    color: #fff !important;
+}
+
+/* ============================================
+   ГЛАЗ ДЛЯ ПОКАЗА/СКРЫТИЯ ПАРОЛЯ
+   ============================================ */
+
+.password-toggle {
+    position: absolute;
+    right: 50px !important;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 20px;
+    color: #000 !important;
+    cursor: pointer;
+    z-index: 3;
+    transition: all 0.3s ease;
+}
+
+.password-toggle:hover {
+    color: #007aff !important;
+    transform: translateY(-50%) scale(1.1);
+}
+
+/* Глаз для поля "Подтвердите пароль" - белый */
+#confirmPassword ~ .password-toggle {
+    color: #fff !important;
+}
+
+#confirmPassword ~ .password-toggle:hover {
+    color: #007aff !important;
+}
+
+/* ============================================
+   КАСТОМНЫЙ СЕЛЕКТ (ВЫБОР РОЛИ)
+   ============================================ */
+
+.custom-select {
+    position: relative;
+    cursor: pointer;
+    width: 100%;
+    height: 100%;
+}
+
+.custom-select-trigger {
+    width: 100%;
+    height: 100%;
+    background: transparent;
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    border-radius: 40px;
+    padding: 0 50px 0 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    color: #fff;
+    font-size: 16px;
+    transition: border-color 0.3s;
+}
+
+.custom-select-trigger:hover {
+    border-color: rgba(255, 255, 255, 0.4);
+}
+
+.custom-select-trigger.active {
+    border-color: rgba(255, 255, 255, 0.5);
+}
+
+.custom-select-trigger .select-text {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.custom-select-options {
+    position: absolute;
+    top: 55px;
+    left: 0;
+    right: 0;
+    background: #2d2d2d;
+    border-radius: 16px;
+    overflow: hidden;
+    display: none;
+    z-index: 100;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.5);
+}
+
+.custom-select-options.show {
+    display: block;
+}
+
+.custom-select-option {
+    padding: 14px 20px;
+    color: #fff;
+    font-size: 16px;
+    transition: all 0.2s;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.custom-select-option:last-child {
+    border-bottom: none;
+}
+
+.custom-select-option:hover {
+    background: #007aff;
+}
+
+.custom-select-option.selected {
+    background: #007aff;
+}
+
+.custom-select .select-arrow {
+    font-size: 14px;
+    color: rgba(255, 255, 255, 0.5);
+    transition: transform 0.3s;
+    position: absolute;
+    right: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+.custom-select .select-arrow.open {
+    transform: translateY(-50%) rotate(180deg);
+}
+
+/* Иконка для кастомного селекта (черная) */
+.custom-select .select-icon {
+    position: absolute;
+    right: 45px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 18px;
+    color: #000;
+    pointer-events: none;
+    z-index: 2;
+}
+
+/* ============================================
+   ПОДСКАЗКА ДЛЯ ПАРОЛЯ
+   ============================================ */
+
+.password-hint {
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.5);
+    margin-top: -15px;
+    margin-bottom: 15px;
+    padding-left: 5px;
+}
+
+/* ============================================
+   СООБЩЕНИЯ
+   ============================================ */
+
+.success-message {
+    display: none;
+    background: rgba(46, 204, 113, 0.2);
+    border: 2px solid #2ecc71;
+    color: #2ecc71;
+    padding: 12px;
+    border-radius: 10px;
+    text-align: center;
+    margin-bottom: 15px;
+    font-size: 14px;
+}
+
+.success-message.show {
+    display: block;
+}
+
+.error-message {
+    color: #ff6b6b;
+    text-align: center;
+    margin-bottom: 15px;
+    display: none;
+    font-size: 14px;
+    background: rgba(255, 107, 107, 0.1);
+    border: 2px solid #ff6b6b;
+    padding: 12px;
+    border-radius: 10px;
+}
+
+.error-message.show {
+    display: block;
+}
+
+/* ============================================
+   КНОПКА РЕГИСТРАЦИИ
+   ============================================ */
+
+.wrapper .btn {
+    width: 100%;
+    height: 45px;
+    background: #fff;
+    border: none;
+    outline: none;
+    border-radius: 40px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    cursor: pointer;
+    font-size: 16px;
+    color: #333;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.wrapper .btn:hover {
+    background: #f0f0f0;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+}
+
+.wrapper .btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* ============================================
+   ССЫЛКА НА ВХОД
+   ============================================ */
+
+.wrapper .register-link {
+    font-size: 14.5px;
+    text-align: center;
+    margin-top: 20px;
+}
+
+.register-link p a {
+    color: #fff;
+    text-decoration: none;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.register-link p a:hover {
+    text-decoration: underline;
+    color: #007aff;
+}
+
+/* ============================================
+   АДАПТИВНОСТЬ
+   ============================================ */
+
+@media (max-width: 480px) {
+    .wrapper {
+        width: 95%;
+        padding: 25px 20px;
+    }
+    
+    .wrapper h1 {
+        font-size: 28px;
+    }
+    
+    .wrapper .input-box {
+        height: 45px;
+        margin: 20px 0;
+    }
+    
+    .input-box input {
+        font-size: 14px;
+        padding: 15px 70px 15px 15px;
+    }
+    
+    .password-toggle {
+        right: 45px !important;
+        font-size: 18px;
+    }
+    
+    .custom-select-trigger {
+        font-size: 14px;
+        padding: 0 45px 0 15px;
+    }
+    
+    .custom-select-option {
+        padding: 12px 15px;
+        font-size: 14px;
+    }
+    
+    .wrapper .btn {
+        height: 40px;
+        font-size: 14px;
+    }
+}

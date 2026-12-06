@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Панель продавца</title>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;700&family=Mulish:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/apple.css">
+    <link rel="stylesheet" href="dashboard.css">
+    <link rel="shortcut icon" href="../image/ava.jpg">
+</head>
+<body>
+    <!-- ===== ШАПКА ===== -->
+    <header class="header">
+        <div class="header_container">
+            <nav class="header_nav">
+                <img src="../image/logo6.jpg" alt="Логотип" width="200" height="70">
+               <ul class="header_list">
+                    <li class="header__list-item">
+                        <a class="header__list-link" href="../index.html">Home</a>
+                    </li>
+                    <li class="header__list-item">
+                        <a class="header__list-link" href="../apple.html">Apple</a>
+                    </li>
+                    <li class="header__list-item">
+                        <a class="header__list-link" href="../samsung.html">Samsung</a>
+                    </li>
+                    <li class="header__list-item">
+                        <a class="header__list-link" href="../xiaomi.html">Xiaomi</a>
+                    </li>
+
+                    <!-- Только для продавца -->
+                    <li class="header__list-item" id="sellerMenuItem" style="display:none;">
+                        <a class="header__list-link active" href="dashboard.html">📦 Мои товары</a>
+                    </li>
+
+                    <!-- Только для админа -->
+                    <li class="header__list-item" id="adminMenuItem" style="display:none;">
+                        <a class="header__list-link" href="../admin/dashboard.html">⚙️ Админ-панель</a>
+                    </li>
+
+                    <!-- Только для покупателя -->
+                    <li class="header__list-item" id="cartMenuItem" style="display:none;">
+                        <a class="header__list-link" href="../cart.html">
+                            🛒 Корзина <span id="cartBadge" style="display:none; background:#ff3b30; color:#fff; font-size:11px; padding:2px 7px; border-radius:10px; margin-left:4px; font-weight:700;"></span>
+                        </a>
+                    </li>
+
+                    <li class="header__list-item" id="ordersMenuItem" style="display:none;">
+                        <a class="header__list-link" href="../orders.html">
+                            📋 Мои заказы <span id="ordersBadge" style="display:none; color:#fff; font-size:11px; padding:2px 7px; border-radius:10px; margin-left:4px; font-weight:700;"></span>
+                        </a>
+                    </li>
+                </ul>
+                <div id="authSection">
+                    <a class="header__button" href="../login.html">АВТОРИЗАЦИЯ</a>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- ===== ОСНОВНОЙ КОНТЕНТ ===== -->
+    <main class="seller-dashboard">
+        <div class="seller-container">
+            
+            <div class="seller-header">
+                <div>
+                    <h1 class="seller-title">📦 <span>Мои товары</span></h1>
+                    <p style="color: #999; margin-top: 5px;" id="sellerEmail">Загрузка...</p>
+                </div>
+                <div style="display: flex; gap: 15px; align-items: center; flex-wrap: wrap;">
+                    <div class="seller-stats">
+                        <div class="stat-card">
+                            <div class="number" id="totalProducts">0</div>
+                            <div class="label">Всего товаров</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="number" id="inStockCount">0</div>
+                            <div class="label">В наличии</div>
+                        </div>
+                    </div>
+                    <a href="add_product.html" class="add-product-btn">➕ Добавить товар</a>
+                </div>
+            </div>
+
+            <div class="seller-grid" id="productsGrid">
+                <div class="loading">⏳ Загрузка товаров...</div>
+            </div>
+        </div>
+    </main>
+
+    <!-- ===== МОДАЛЬНОЕ ОКНО ДЛЯ УДАЛЕНИЯ ===== -->
+    <div class="modal-overlay" id="deleteModal">
+        <div class="modal-box">
+            <h3>⚠️ Удалить товар?</h3>
+            <p id="deleteProductName">Вы уверены, что хотите удалить этот товар?</p>
+            <div class="modal-actions">
+                <button class="btn-confirm" id="confirmDelete">🗑️ Удалить</button>
+                <button class="btn-cancel" id="cancelDelete">Отмена</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== JAVASCRIPT ===== -->
+    <script src="../js/auth.js"></script>
+    <script>
+        // ⚠️ НЕ ОБЪЯВЛЯЕМ API_BASE_URL - она уже есть в auth.js
+        
+        let deleteProductId = null;
+
+        // ============================================
+        // ЗАГРУЗКА ТОВАРОВ ПРОДАВЦА
+        // ============================================
+        async function loadSellerProducts() {
+            const grid = document.getElementById('productsGrid');
+            
+            const token = getToken();
+            if (!token) {
+                grid.innerHTML = `
+                    <div class="empty-state" style="grid-column: 1/-1;">
+                        <div class="icon">🔒</div>
+                        <p class="text">Пожалуйста, <a href="../login.html">войдите</a> как продавец</p>
+                    </div>
+                `;
+                return;
+            }
+
+            const user = getCurrentUser();
+            if (!user || user.role !== 'seller') {
+                grid.innerHTML = `
+                    <div class="empty-state" style="grid-column: 1/-1;">
+                        <div class="icon">🚫</div>
+                        <p class="text">Доступ только для продавцов</p>
+                        <p style="color: #999; font-size: 14px; margin-top: 10px;">
+                            <a href="../index.html">Вернуться на главную</a>
+                        </p>
+                    </div>
+                `;
+                return;
+            }
+
+            document.getElementById('sellerEmail').textContent = `👋 ${user.email || user.username || ''}`;
+
+            try {
+                const response = await fetch(`${API_BASE_URL}/products/?seller_id=${user.id}&page_size=100`, {
+                    headers: {
+                        'Authorization': `Bearer ${token}`
+                    }
+                });
+
+                if (!response.ok) {
+                    throw new Error(`Ошибка ${response.status}`);
+                }
+
+                const data = await response.json();
+                const products = data.items || [];
+
+                document.getElementById('totalProducts').textContent = products.length;
+                const inStock = products.filter(p => p.stock > 0).length;
+                document.getElementById('inStockCount').textContent = inStock;
+
+                if (products.length === 0) {
+                    grid.innerHTML = `
+                        <div class="empty-state" style="grid-column: 1/-1;">
+                            <div class="icon">📭</div>
+                            <p class="text">У вас пока нет товаров</p>
+                            <a href="add_product.html" class="add-product-btn" style="margin-top: 15px;">
+                                ➕ Добавить первый товар
+                            </a>
+                        </div>
+                    `;
+                    return;
+                }
+
+                let html = '';
+                products.forEach(product => {
+                    const imageUrl = product.image_url 
+                        ? (product.image_url.startsWith('/media/') 
+                            ? `${API_BASE_URL}${product.image_url}` 
+                            : product.image_url)
+                        : '../image/no-image.png';
+
+                    html += `
+                        <div class="seller-card" data-id="${product.id}">
+                            <img class="card-image" src="${imageUrl}" 
+                                 alt="${product.name}"
+                                 onerror="this.src='../image/no-image.png'">
+                            <div class="card-body">
+                                <h3 class="card-name">${product.name}</h3>
+                                <p style="color: #999; font-size: 13px; margin: 5px 0;">
+                                    ${product.description || 'Без описания'}
+                                </p>
+                                <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 8px;">
+                                    <span class="card-price">${Number(product.price).toLocaleString('ru-RU')} ₽</span>
+                                    <span class="card-stock ${product.stock > 0 ? 'in-stock' : 'out-of-stock'}">
+                                        ${product.stock > 0 ? `✅ ${product.stock} шт.` : '❌ Нет в наличии'}
+                                    </span>
+                                </div>
+                                <div class="card-actions">
+                                    <a href="edit_product.html?id=${product.id}" class="btn btn-edit">✏️ Редактировать</a>
+                                    <button class="btn btn-delete" onclick="openDeleteModal(${product.id}, '${product.name.replace(/'/g, "\\'")}')">🗑️ Удалить</button>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                });
+
+                grid.innerHTML = html;
+
+            } catch (error) {
+                console.error('❌ Ошибка загрузки:', error);
+                grid.innerHTML = `
+                    <div class="empty-state" style="grid-column: 1/-1;">
+                        <div class="icon">⚠️</div>
+                        <p class="text">Не удалось загрузить товары</p>
+                        <button onclick="loadSellerProducts()" 
+                                style="margin-top: 15px; padding: 10px 30px; background: #3498db; color: white; border: none; border-radius: 8px; cursor: pointer;">
+                            🔄 Попробовать снова
+                        </button>
+                    </div>
+                `;
+            }
+        }
+
+        // ============================================
+        // МОДАЛЬНОЕ ОКНО УДАЛЕНИЯ
+        // ============================================
+        function openDeleteModal(productId, productName) {
+            deleteProductId = productId;
+            document.getElementById('deleteProductName').textContent = 
+                `Вы уверены, что хотите удалить товар "${productName}"?`;
+            document.getElementById('deleteModal').classList.add('active');
+        }
+
+        document.getElementById('cancelDelete').addEventListener('click', () => {
+            document.getElementById('deleteModal').classList.remove('active');
+            deleteProductId = null;
+        });
+
+        document.getElementById('confirmDelete').addEventListener('click', async () => {
+            if (!deleteProductId) return;
+
+            const token = getToken();
+            if (!token) {
+                alert('⚠️ Вы не авторизованы');
+                return;
+            }
+
+            try {
+                const response = await fetch(`${API_BASE_URL}/products/${deleteProductId}`, {
+                    method: 'DELETE',
+                    headers: {
+                        'Authorization': `Bearer ${token}`
+                    }
+                });
+
+                if (response.ok) {
+                    alert('✅ Товар удален');
+                    document.getElementById('deleteModal').classList.remove('active');
+                    loadSellerProducts();
+                } else {
+                    const data = await response.json();
+                    alert(`❌ Ошибка: ${data.detail || 'Не удалось удалить товар'}`);
+                }
+            } catch (error) {
+                console.error('❌ Ошибка удаления:', error);
+                alert('❌ Ошибка соединения с сервером');
+            }
+
+            deleteProductId = null;
+        });
+
+        document.getElementById('deleteModal').addEventListener('click', (e) => {
+            if (e.target === document.getElementById('deleteModal')) {
+                document.getElementById('deleteModal').classList.remove('active');
+                deleteProductId = null;
+            }
+        });
+
+        // ============================================
+        // ИНИЦИАЛИЗАЦИЯ
+        // ============================================
+        document.addEventListener('DOMContentLoaded', async () => {
+            console.log('🚀 Панель продавца загружена');
+            await initAuth();
+            await loadSellerProducts();
+        });
+    </script>
+</body>
+</html>

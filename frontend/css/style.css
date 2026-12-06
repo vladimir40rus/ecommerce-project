@@ -1,0 +1,588 @@
+/* ===== ПЕРЕМЕННЫЕ (CSS Custom Properties) ===== */
+:root {
+    /* Корневые переменные, доступны во всем документе */
+    --dark: #19191b;           /* Темный цвет для текста */
+    --grey: #696871;           /* Серый для второстепенного текста */
+    --purple: #a154d4;         /* Фиолетовый для акцентов (активная ссылка, кнопка) */
+    --orange: #FF7143;         /* Оранжевый для кнопки GET STARTED */
+    --button-padding: 18px 58px; /* Отступы внутри кнопок (вертикаль 18px, горизонталь 58px) */
+}
+
+/* ===== СБРОС СТАНДАРТНЫХ СТИЛЕЙ БРАУЗЕРА ===== */
+* {
+    /* Селектор * выбирает ВСЕ элементы на странице */
+    margin: 0;                 /* Убираем внешние отступы у всех элементов */
+    padding: 0;                /* Убираем внутренние отступы у всех элементов */
+    box-sizing: border-box;    /* Ширина элемента включает padding и border (не увеличивают размер) */
+}
+
+/* ===== ГЛОБАЛЬНЫЕ СТИЛИ ===== */
+html {
+    scroll-behavior: smooth;   /* Плавная прокрутка при клике по якорным ссылкам (#features) */
+}
+
+body {
+    font-family: "DM Sans", sans-serif;  /* Основной шрифт всей страницы (если DM Sans не загрузится - fallback) */
+}
+
+a {
+    text-decoration: none;     /* Убираем подчеркивание у всех ссылок */
+}
+
+ul {
+    list-style: none;          /* Убираем маркеры (точки/цифры) у всех списков */
+}
+
+/* ===== ОБЩИЕ КОНТЕЙНЕРЫ ===== */
+/* Применяем одинаковые стили к трем контейнерам через групповой селектор (через запятую) */
+.header_container,
+.hero__container,
+.features__container {
+    max-width: 1069px;         /* Максимальная ширина контейнера (не растет больше) */
+    margin-inline: auto;       /* Автоматические отступы слева и справа (центрирование по горизонтали) */
+    padding-inline: 20px;      /* Внутренние отступы слева и справа по 20px (для отступа от краев) */
+}
+
+/* ===== ШАПКА (HEADER) ===== */
+.header {
+    padding-block: 25px;       /* Вертикальные внутренние отступы 25px сверху и снизу */
+}
+
+.header_nav {
+    display: flex;             /* Гибкий контейнер (элементы в строку) */
+    justify-content: space-between; /* Распределяем элементы: логотип слева, меню и кнопка справа */
+    align-items: center;       /* Выравниваем элементы по вертикали по центру */
+    flex-wrap: wrap;           /* Если не помещаются - переносим на следующую строку */
+    gap: 20px;                 /* Расстояние между элементами 20px */
+}
+
+.header_list {
+    display: flex;             /* Горизонтальное расположение пунктов меню */
+    gap: 49px;                 /* Расстояние между пунктами меню 49px */
+    flex-wrap: wrap;           /* На мобильных переносим пункты на новую строку */
+}
+
+.header__list-link {
+    font-weight: 700;          /* Жирное начертание (700 = bold) */
+    font-size: 15px;           /* Размер шрифта 15px */
+    letter-spacing: -0.47px;   /* Отрицательный межбуквенный интервал (буквы чуть ближе друг к другу) */
+    color: var(--grey);        /* Цвет текста из переменной (серый) */
+    padding-bottom: 10px;      /* Отступ снизу 10px (чтобы подчеркивание не прилипало к тексту) */
+    border-bottom: 2px solid transparent; /* Прозрачное подчеркивание (занимает место, но не видно) */
+    transition: color 0.3s, border-color 0.3s; /* Плавное изменение цвета и подчеркивания за 0.3 секунды */
+}
+
+.header__list-link.active {
+    /* Стиль для активного пункта меню (класс active добавляется в HTML) */
+    color: var(--dark);        /* Меняем цвет на темный */
+    border-bottom-color: var(--purple); /* Подчеркивание становится фиолетовым */
+}
+
+.header__list-link:hover {
+    /* При наведении мыши на пункт меню */
+    color: var(--dark);        /* Меняем цвет на темный */
+}
+
+/* ===== КНОПКИ (ОБЩИЙ СТИЛЬ) ===== */
+/* Группируем кнопки шапки и секции Hero, чтобы у них были одинаковые стили */
+.header__button,
+.hero__button {
+    font-weight: 700;          /* Жирный текст */
+    font-size: 15px;           /* Размер текста 15px */
+    letter-spacing: 0.53px;    /* Положительный межбуквенный интервал (буквы чуть дальше) */
+    color: #fff;               /* Белый цвет текста (краткая запись white) */
+    padding: var(--button-padding); /* Отступы из переменной (18px 58px) */
+    border-radius: 10px;       /* Скругленные углы 10px */
+    transition: all 0.3s;      /* Плавное изменение ВСЕХ свойств за 0.3 секунды */
+    display: inline-block;     /* Блочно-строчный элемент (занимает ширину по контенту) */
+    text-align: center;        /* Текст по центру */
+    white-space: nowrap;       /* Запрещаем перенос текста на новую строку */
+    min-width: 180px;          /* Минимальная ширина 180px (кнопки одинакового размера) */
+    border: none;              /* Убираем стандартную рамку кнопки */
+    cursor: pointer;           /* Курсор в виде руки при наведении */
+}
+
+.header__button {
+    background-color: var(--orange); /* Фон оранжевый (кнопка "АВТОРИЗАЦИЯ") */
+}
+
+.hero__button {
+    background: var(--purple); /* Фон фиолетовый (кнопка "Купить") */
+}
+
+.header__button:hover,
+.hero__button:hover {
+    /* При наведении на любую кнопку */
+    opacity: 0.9;              /* Делаем чуть прозрачной (эффект затемнения) */
+    transform: translateY(-2px); /* Поднимаем вверх на 2px (эффект всплытия) */
+}
+
+/* ===== СЕКЦИЯ HERO (ГЛАВНЫЙ БАННЕР) ===== */
+.hero {
+    padding-block: 100px;      /* Вертикальные отступы 100px сверху и снизу */
+}
+
+.hero__container {
+    position: relative;        /* Родитель с относительным позиционированием */
+                               /* Дочерние элементы с absolute будут позиционироваться относительно него */
+    min-height: 500px;         /* Минимальная высота 500px (чтобы картинка не вылезала) */
+}
+
+.hero__content {
+    max-width: 280px;          /* Ограничиваем ширину текстового блока (чтобы текст был компактным) */
+}
+
+.hero__image {
+    position: absolute;        /* Абсолютное позиционирование (вырываем из потока) */
+    top: 30%;                  /* Отступ сверху 30% от родительского контейнера */
+    right: 80px;               /* Отступ справа 80px от края контейнера */
+    transform: translateY(-50%); /* Сдвигаем вверх на 50% своей высоты (центрируем по вертикали) */
+    max-width: 650px;          /* Максимальная ширина картинки 650px */
+    width: 100%;               /* Ширина 100% от max-width (растягивается до 650px) */
+}
+
+.hero__title {
+    font-weight: 700;          /* Жирный текст */
+    font-size: 80px;           /* Очень крупный размер 80px */
+    letter-spacing: -2.5px;    /* Сжимаем буквы (дизайнерский прием) */
+    line-height: 77px;         /* Межстрочный интервал 77px (почти как размер шрифта) */
+    color: var(--dark);        /* Темный цвет */
+}
+
+.hero__desc {
+    font-family: "Mulish", sans-serif; /* Другой шрифт для описания (контраст с заголовком) */
+    font-size: 20px;           /* Размер 20px */
+    letter-spacing: -0.63px;   /* Чуть сжимаем буквы */
+    line-height: 30px;         /* Межстрочный интервал 30px (воздух между строк) */
+    color: var(--grey);        /* Серый цвет (менее контрастный) */
+    margin-top: 30px;          /* Отступ сверху 30px от заголовка */
+}
+
+.hero__buttons {
+    margin-top: 50px;          /* Отступ сверху 50px от описания */
+    display: flex;             /* Горизонтальное расположение кнопок */
+    gap: 40px;                 /* Расстояние между кнопками 40px */
+    align-items: center;       /* Выравнивание по вертикали по центру */
+    flex-wrap: wrap;           /* На мобильных переносим на новую строку */
+}
+
+/* ===== ССЫЛКА "ХАРАКТЕРИСТИКИ ↓" ===== */
+.hero__scroll-link {
+    font-family: "Mulish", sans-serif; /* Тот же шрифт, что и у описания */
+    font-size: 16px;           /* Размер 16px */
+    font-weight: 700;          /* Жирный текст */
+    color: var(--grey);        /* Серый цвет */
+    transition: all 0.3s;      /* Плавное изменение всех свойств за 0.3 сек */
+    cursor: pointer;           /* Курсор-рука при наведении */
+}
+
+.hero__scroll-link:hover {
+    /* При наведении на ссылку "Характеристики ↓" */
+    color: var(--purple);      /* Меняем цвет на фиолетовый */
+    transform: translateY(-3px); /* Поднимаем вверх на 3px (эффект всплытия) */
+}
+
+/* ===== СЕКЦИЯ FEATURES (ХАРАКТЕРИСТИКИ) ===== */
+.features {
+    padding: 100px 0;          /* Вертикальные отступы 100px сверху и снизу */
+    background: #f8f9fa;       /* Светло-серый фон для контраста с белой секцией Hero */
+}
+
+.features__container {
+    display: flex;             /* Горизонтальное расположение: текст слева, картинка справа */
+    align-items: center;       /* Выравнивание по вертикали по центру */
+    gap: 60px;                 /* Расстояние между текстом и картинкой 60px */
+}
+
+.features__content {
+    flex: 1;                   /* Занимает все доступное пространство (растягивается) */
+    max-width: 500px;          /* Но не больше 500px, чтобы текст не был слишком широким */
+}
+
+.features__title {
+    font-size: 48px;           /* Крупный заголовок */
+    font-weight: 700;          /* Жирный */
+    color: var(--dark);        /* Темный цвет */
+    margin-bottom: 40px;       /* Отступ снизу 40px до списка характеристик */
+}
+
+.features__list {
+    display: flex;             /* Гибкий контейнер */
+    flex-direction: column;    /* Располагаем элементы в КОЛОНКУ (вертикально) */
+    gap: 20px;                 /* Расстояние между пунктами списка 20px */
+}
+
+.features__item {
+    display: flex;             /* Горизонтальное расположение: иконка + текст */
+    align-items: center;       /* Выравнивание по вертикали по центру */
+    gap: 15px;                 /* Расстояние между иконкой и текстом 15px */
+    padding: 15px 20px;        /* Внутренние отступы 15px сверху/снизу, 20px слева/справа */
+    background: #fff;          /* Белый фон (прямоугольники-карточки) */
+    border-radius: 12px;       /* Скругленные углы 12px */
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06); /* Тень: смещение 0/4, размытие 15, прозрачность 6% */
+    transition: transform 0.3s, box-shadow 0.3s; /* Плавное движение и тень при наведении */
+}
+
+.features__item:hover {
+    /* При наведении на пункт характеристики */
+    transform: translateX(10px); /* Сдвигаем вправо на 10px (эффект выезжания) */
+    box-shadow: 0 6px 25px rgba(0, 0, 0, 0.1); /* Усиливаем тень (поднимаем карточку) */
+}
+
+.features__icon {
+    font-size: 28px;           /* Размер иконок (эмодзи) 28px */
+    flex-shrink: 0;            /* Запрещаем сжиматься при нехватке места */
+}
+
+.features__text {
+    font-family: "Mulish", sans-serif; /* Шрифт как в описании */
+    font-size: 18px;           /* Размер текста 18px */
+    color: var(--grey);        /* Серый цвет */
+}
+
+.features__image {
+    flex: 1;                   /* Растягиваем картинку */
+    max-width: 450px;          /* Максимальная ширина 450px */
+    width: 100%;               /* Ширина 100% от max-width */
+    height: auto;              /* Высота автоматически (сохраняем пропорции) */
+    filter: drop-shadow(0 10px 40px rgba(0, 0, 0, 0.1)); /* Тень вокруг картинки (не обрезается) */
+}
+
+/* ===== АДАПТИВ ДЛЯ ПЛАНШЕТОВ (1024px и меньше) ===== */
+@media (max-width: 1024px) {
+    .hero__image {
+        max-width: 400px;      /* Уменьшаем картинку на планшетах */
+        right: 20px;           /* Меньше отступ справа */
+    }
+    .hero__title {
+        font-size: 60px;       /* Уменьшаем заголовок */
+        line-height: 60px;     /* Уменьшаем межстрочный интервал */
+    }
+}
+
+/* ===== АДАПТИВ ДЛЯ МОБИЛЬНЫХ (768px и меньше) ===== */
+@media (max-width: 768px) {
+    /* ШАПКА - все элементы друг под другом */
+    .header_nav {
+        flex-direction: column; /* Вертикальное расположение (все в колонку) */
+        align-items: center;    /* Центрируем */
+    }
+    
+    .header_list {
+        justify-content: center; /* Меню по центру */
+        gap: 20px;              /* Меньше расстояние между пунктами */
+    }
+    
+    /* Кнопки становятся меньше */
+    .header__button,
+    .hero__button {
+        padding: 14px 40px;     /* Уменьшаем внутренние отступы */
+        min-width: 150px;       /* Уменьшаем минимальную ширину */
+        font-size: 14px;        /* Уменьшаем размер шрифта */
+    }
+
+    /* Секция HERO */
+    .hero {
+        padding-block: 50px;    /* Уменьшаем вертикальные отступы */
+    }
+
+    .hero__container {
+        display: flex;          /* Включаем гибкость */
+        flex-direction: column; /* Элементы в колонку (друг под другом) */
+        align-items: center;    /* Центрируем по горизонтали */
+        min-height: auto;       /* Убираем минимальную высоту (содержимое определяет) */
+    }
+
+    .hero__image {
+        position: static;       /* Убираем absolute - картинка в потоке */
+        transform: none;        /* Убираем смещение */
+        max-width: 80%;         /* Картинка занимает 80% ширины */
+        margin-bottom: 30px;    /* Отступ снизу до текста */
+        order: -1;              /* Картинка ПЕРВАЯ (выше текста) */
+    }
+    
+    .hero__content {
+        max-width: 100%;        /* Текст занимает всю ширину */
+        text-align: center;     /* Текст по центру */
+    }
+    
+    .hero__buttons {
+        justify-content: center; /* Кнопки по центру */
+        gap: 30px;              /* Меньше расстояние между кнопками */
+    }
+    
+    .hero__title {
+        font-size: 42px;        /* Уменьшаем заголовок */
+        line-height: 44px;      /* Уменьшаем межстрочный интервал */
+    }
+    
+    .hero__desc {
+        font-size: 18px;        /* Уменьшаем описание */
+    }
+
+    /* Секция FEATURES */
+    .features {
+        padding: 60px 0;        /* Уменьшаем отступы */
+    }
+
+    .features__container {
+        flex-direction: column; /* Текст и картинка друг под другом */
+        text-align: center;     /* Текст по центру */
+        gap: 40px;              /* Меньше расстояние между блоками */
+    }
+    
+    .features__content {
+        max-width: 100%;        /* Текст на всю ширину */
+    }
+    
+    .features__title {
+        font-size: 36px;        /* Уменьшаем заголовок */
+        margin-bottom: 30px;    /* Уменьшаем отступ */
+    }
+    
+    .features__item {
+        justify-content: center; /* Пункты списка по центру (иконка + текст) */
+    }
+    
+    .features__image {
+        max-width: 280px;       /* Уменьшаем картинку на мобильных */
+    }
+}
+
+/* ============================================
+   ХЛЕБНЫЕ КРОШКИ (общие для всех страниц)
+   ============================================ */
+
+.breadcrumbs {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    
+    font-size: 14px;
+    color: #666;
+    flex-wrap: wrap;
+    padding: 0 20px;
+    max-width: 1100px;
+    margin-inline: auto;
+    margin-bottom: 25px;
+}
+
+.breadcrumbs a {
+    color: #007aff;
+    text-decoration: none;
+    transition: color 0.3s;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.breadcrumbs a:hover {
+    color: #0056b3;
+    text-decoration: underline;
+}
+
+.breadcrumbs .separator {
+    color: #ccc;
+    user-select: none;
+}
+
+.breadcrumbs .current {
+    color: #1a1a2e;
+    font-weight: 600;
+}
+
+/* На мобильных — уменьшаем */
+@media (max-width: 768px) {
+    .breadcrumbs {
+        font-size: 13px;
+        gap: 6px;
+        margin-bottom: 18px;
+    }
+}
+
+@media (max-width: 480px) {
+    .breadcrumbs {
+        font-size: 12px;
+        gap: 4px;
+    }
+}
+/* ===== ФУТЕР ===== */
+.footer {
+    background: #1a1a2e;
+    color: #fff;
+    padding: 60px 0 30px;
+    margin-top: 80px;
+}
+
+.footer__container {
+    max-width: 1069px;
+    margin-inline: auto;
+    padding-inline: 20px;
+}
+
+.footer__top {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr 1fr;
+    gap: 40px;
+    padding-bottom: 40px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.footer__brand {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.footer__logo {
+    width: 160px;
+    height: auto;
+    
+    opacity: 0.9;
+}
+
+.footer__tagline {
+    font-family: "Mulish", sans-serif;
+    font-size: 14px;
+    line-height: 22px;
+    color: rgba(255, 255, 255, 0.6);
+    margin: 0;
+}
+
+.footer__col-title {
+    font-size: 16px;
+    font-weight: 700;
+    color: #fff;
+    margin: 0 0 20px 0;
+    letter-spacing: 0.3px;
+}
+
+.footer__list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.footer__list-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-family: "Mulish", sans-serif;
+    font-size: 14px;
+    line-height: 20px;
+    color: rgba(255, 255, 255, 0.7);
+}
+
+.footer__list-item .icon {
+    font-size: 18px;
+    flex-shrink: 0;
+    line-height: 20px;
+}
+
+.footer__list-item a {
+    color: rgba(255, 255, 255, 0.7);
+    text-decoration: none;
+    transition: color 0.3s;
+    word-break: break-word;
+}
+
+.footer__list-item a:hover {
+    color: #a154d4;
+}
+
+.footer__hours {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.footer__hours-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 14px;
+    color: rgba(255, 255, 255, 0.7);
+    font-family: "Mulish", sans-serif;
+}
+
+.footer__hours-row .day {
+    color: rgba(255, 255, 255, 0.5);
+}
+
+.footer__bottom {
+    padding-top: 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    font-family: "Mulish", sans-serif;
+    font-size: 13px;
+    color: rgba(255, 255, 255, 0.5);
+}
+
+
+/* ===== АДАПТИВ ===== */
+@media (max-width: 900px) {
+    .footer__top {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media (max-width: 600px) {
+    .footer {
+        padding: 40px 0 20px;
+        margin-top: 60px;
+    }
+
+    .footer__top {
+        grid-template-columns: 1fr;
+        gap: 30px;
+        padding-bottom: 30px;
+    }
+
+    .footer__bottom {
+        flex-direction: column;
+        text-align: center;
+    }
+}
+/* ============================================
+   ГЛОБАЛЬНЫЙ ПОИСК В ШАПКЕ
+   ============================================ */
+
+.header-search {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.header-search input {
+    width: 220px;
+    padding: 9px 16px;
+    border: 2px solid #e8ecf1;
+    border-radius: 20px;
+    font-size: 14px;
+    font-family: inherit;
+    outline: none;
+    transition: all 0.3s;
+    background: #fff;
+}
+
+.header-search input:focus {
+    border-color: #007aff;
+    width: 280px;
+    box-shadow: 0 0 0 4px rgba(0, 122, 255, 0.1);
+}
+
+@media (max-width: 768px) {
+    .header-search input {
+        width: 160px;
+    }
+    .header-search input:focus {
+        width: 200px;
+    }
+}
+
+

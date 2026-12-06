@@ -1,0 +1,935 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Админ-панель</title>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;700&family=Mulish:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../admin/admin.css">     
+    <link rel="stylesheet" href="../css/apple.css">     
+        
+    <link rel="shortcut icon" href="../image/ava.jpg">
+</head>
+<body>
+    <header class="header">
+        <div class="header_container">
+            <nav class="header_nav">
+                <img src="../image/logo6.jpg" alt="Логотип" width="200" height="70">
+                <ul class="header_list">
+                    <li class="header__list-item">
+                        <a class="header__list-link" href="../index.html">Home</a>
+                    </li>
+                    <li class="header__list-item">
+                        <a class="header__list-link" href="../apple.html">Apple</a>
+                    </li>
+                    <li class="header__list-item">
+                        <a class="header__list-link" href="../samsung.html">Samsung</a>
+                    </li>
+                    <li class="header__list-item">
+                        <a class="header__list-link" href="../xiaomi.html">Xiaomi</a>
+                    </li>
+                    <li class="header__list-item" id="sellerMenuItem">
+                        <a class="header__list-link" href="../seller/dashboard.html">📦 Мои товары</a>
+                    </li>
+                    <li class="header__list-item" id="adminMenuItem">
+                        <a class="header__list-link active" href="dashboard.html">⚙️ Админ-панель</a>
+                    </li>
+                </ul>
+                <div id="authSection">
+                    <a class="header__button" href="../login.html">АВТОРИЗАЦИЯ</a>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <main class="admin-dashboard">
+        <div class="admin-container">
+            <h1>⚙️ Админ-панель</h1>
+            <p style="color: #999; margin-bottom: 30px;">Управление пользователями, товарами и категориями</p>
+
+            <!-- Статистика -->
+            <div class="admin-stats">
+                <div class="stat-card">
+                    <div class="number" id="totalUsers">0</div>
+                    <div class="label">👤 Пользователей</div>
+                </div>
+                <div class="stat-card">
+                    <div class="number" id="totalProducts">0</div>
+                    <div class="label">📦 Товаров</div>
+                </div>
+                <div class="stat-card">
+                    <div class="number" id="totalSellers">0</div>
+                    <div class="label">🛍️ Продавцов</div>
+                </div>
+                <div class="stat-card">
+                    <div class="number" id="totalBuyers">0</div>
+                    <div class="label">🛒 Покупателей</div>
+                </div>
+            </div>
+
+            <!-- Таблицы управления -->
+            <div class="admin-tabs">
+                <button class="tab-btn active" onclick="showTab('users')">👤 Пользователи</button>
+                <button class="tab-btn" onclick="showTab('products')">📦 Товары</button>
+                <button class="tab-btn" onclick="showTab('categories')">📂 Категории</button>
+                <button class="tab-btn" onclick="showTab('orders')">📋 Заказы</button>
+            </div>
+
+            <!-- Пользователи -->
+            <div id="tabUsers" class="tab-content active">
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Email</th>
+                                <th>Роль</th>
+                                <th>Активен</th>
+                                <th>Действия</th>
+                            </tr>
+                        </thead>
+                        <tbody id="usersTableBody">
+                            <tr><td colspan="5">Загрузка...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Товары -->
+            <div id="tabProducts" class="tab-content">
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Название</th>
+                                <th>Цена</th>
+                                <th>Продавец</th>
+                                <th>Статус</th>
+                                <th>Действия</th>
+                            </tr>
+                        </thead>
+                        <tbody id="productsTableBody">
+                            <tr><td colspan="6">Загрузка...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Категории -->
+            <div id="tabCategories" class="tab-content">
+                <div style="margin-bottom: 15px;">
+                    <button onclick="openAddCategoryModal()" class="add-product-btn">➕ Добавить категорию</button>
+                </div>
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Название</th>
+                                <th>Статус</th>
+                                <th>Действия</th>
+                            </tr>
+                        </thead>
+                        <tbody id="categoriesTableBody">
+                            <tr><td colspan="4">Загрузка...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <!-- Заказы -->
+<div id="tabOrders" class="tab-content">
+    <div class="table-wrapper">
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Клиент</th>
+                    <th>Дата</th>
+                    <th>Сумма</th>
+                    <th>Статус</th>
+                    <th>Действия</th>
+                </tr>
+            </thead>
+            <tbody id="ordersTableBody">
+                <tr><td colspan="6">Загрузка...</td></tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+        </div>
+    </main>
+
+    <!-- ===== МОДАЛЬНОЕ ОКНО ДЛЯ ДОБАВЛЕНИЯ КАТЕГОРИИ ===== -->
+    <div class="modal-overlay" id="categoryModal">
+        <div class="modal-box">
+            <h3>➕ Добавить категорию</h3>
+            <div class="form-group">
+                <label for="categoryName">Название категории</label>
+                <input type="text" id="categoryName" placeholder="Введите название">
+            </div>
+            <div class="modal-actions">
+                <button class="btn-cancel" onclick="closeCategoryModal()">Отмена</button>
+                <button class="btn-save" onclick="saveCategory()">Сохранить</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== МОДАЛЬНОЕ ОКНО ДЛЯ ИЗМЕНЕНИЯ РОЛИ ===== -->
+    <div class="modal-overlay" id="roleModal">
+        <div class="modal-box">
+            <h3>✏️ Изменить роль</h3>
+            <div class="form-group">
+                <label for="roleSelect">Новая роль</label>
+                <select id="roleSelect">
+                    <option value="buyer">🛒 Покупатель</option>
+                    <option value="seller">🛍️ Продавец</option>
+                    <option value="admin">👑 Администратор</option>
+                </select>
+            </div>
+            <div class="modal-actions">
+                <button class="btn-cancel" onclick="closeRoleModal()">Отмена</button>
+                <button class="btn-save" onclick="saveRole()">Сохранить</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== JAVASCRIPT ===== -->
+    <script src="../js/auth.js"></script>
+    <script>
+        // ⚠️ НЕ ОБЪЯВЛЯЕМ API_BASE_URL - она уже есть в auth.js
+
+        let currentUserId = null;
+        let currentCategoryId = null;
+
+        // ============================================
+        // ПЕРЕКЛЮЧЕНИЕ ТАБОВ
+        // ============================================
+        function showTab(tab) {
+            // Скрываем все табы
+            document.querySelectorAll('.tab-content').forEach(el => {
+                el.classList.remove('active');
+            });
+            document.querySelectorAll('.tab-btn').forEach(el => {
+                el.classList.remove('active');
+            });
+
+            // Показываем выбранный
+            const tabMap = {
+                'users': 'tabUsers',
+                'products': 'tabProducts',
+                'categories': 'tabCategories',
+                'orders': 'tabOrders'
+            };
+            
+            const targetTab = document.getElementById(tabMap[tab]);
+            if (targetTab) {
+                targetTab.classList.add('active');
+            }
+            
+            // Находим кнопку и делаем её активной
+            document.querySelectorAll('.tab-btn').forEach(el => {
+                if (el.textContent.includes(tab.charAt(0).toUpperCase() + tab.slice(1))) {
+                    el.classList.add('active');
+                }
+            });
+        }
+
+        // ============================================
+        // ПРОВЕРКА АДМИНА
+        // ============================================
+        async function checkAdminAccess() {
+            const token = getToken();
+            if (!token) {
+                window.location.href = '../login.html';
+                return false;
+            }
+
+            const user = getCurrentUser();
+            if (!user || user.role !== 'admin') {
+                document.querySelector('.admin-dashboard').innerHTML = `
+                    <div class="admin-container" style="text-align: center; padding: 60px;">
+                        <h1 style="font-size: 48px;">🚫</h1>
+                        <h2 style="color: #e74c3c;">Доступ запрещен</h2>
+                        <p style="color: #999;">Только администраторы могут видеть эту страницу</p>
+                        <a href="../index.html" style="display: inline-block; margin-top: 20px; padding: 12px 30px; background: #3498db; color: white; border-radius: 10px; text-decoration: none;">Вернуться на главную</a>
+                    </div>
+                `;
+                return false;
+            }
+            return true;
+        }
+
+        // ============================================
+        // ЗАГРУЗКА СТАТИСТИКИ
+        // ============================================
+        async function loadStats() {
+            const token = getToken();
+            if (!token) return;
+
+            try {
+                const response = await fetch(`${API_BASE_URL}/admin/users`, {
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+
+                if (response.ok) {
+                    const users = await response.json();
+                    document.getElementById('totalUsers').textContent = users.length;
+                    
+                    const sellers = users.filter(u => u.role === 'seller').length;
+                    const buyers = users.filter(u => u.role === 'buyer').length;
+                    
+                    document.getElementById('totalSellers').textContent = sellers;
+                    document.getElementById('totalBuyers').textContent = buyers;
+                }
+            } catch (error) {
+                console.error('❌ Ошибка загрузки статистики:', error);
+            }
+        }
+
+        // ============================================
+        // ЗАГРУЗКА ПОЛЬЗОВАТЕЛЕЙ
+        // ============================================
+        async function loadUsers() {
+            const token = getToken();
+            if (!token) return;
+
+            const tbody = document.getElementById('usersTableBody');
+            tbody.innerHTML = '<tr><td colspan="5">Загрузка...</td></tr>';
+
+            try {
+                const response = await fetch(`${API_BASE_URL}/admin/users`, {
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+
+                if (!response.ok) throw new Error('Ошибка загрузки');
+
+                const users = await response.json();
+
+                if (users.length === 0) {
+                    tbody.innerHTML = '<tr><td colspan="5" style="text-align: center; color: #999;">Пользователей нет</td></tr>';
+                    return;
+                }
+
+                let html = '';
+                users.forEach(user => {
+                    const roleBadge = getRoleBadge(user.role);
+                    const statusBadge = user.is_active 
+                        ? '<span class="badge badge-active">✅ Активен</span>' 
+                        : '<span class="badge badge-inactive">❌ Неактивен</span>';
+
+                    html += `
+                        <tr>
+                            <td>${user.id}</td>
+                            <td>${user.email}</td>
+                            <td>${roleBadge}</td>
+                            <td>${statusBadge}</td>
+                            <td>
+                                <button class="action-btn action-btn-edit" onclick="openRoleModal(${user.id})">✏️ Роль</button>
+                                ${user.is_active 
+                                    ? `<button class="action-btn action-btn-delete" onclick="deleteUser(${user.id})">🗑️</button>`
+                                    : `<button class="action-btn action-btn-restore" onclick="restoreUser(${user.id})">↩️</button>`
+                                }
+                            </td>
+                        </tr>
+                    `;
+                });
+
+                tbody.innerHTML = html;
+
+            } catch (error) {
+                console.error('❌ Ошибка загрузки пользователей:', error);
+                tbody.innerHTML = '<tr><td colspan="5" style="text-align: center; color: #e74c3c;">Ошибка загрузки</td></tr>';
+            }
+        }
+
+        // ============================================
+        // ЗАГРУЗКА ТОВАРОВ
+        // ============================================
+        async function loadProducts() {
+            const token = getToken();
+            if (!token) return;
+
+            const tbody = document.getElementById('productsTableBody');
+            tbody.innerHTML = '<tr><td colspan="6">Загрузка...</td></tr>';
+
+            try {
+                const response = await fetch(`${API_BASE_URL}/admin/products?include_inactive=true`, {
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+
+                if (!response.ok) throw new Error('Ошибка загрузки');
+
+                const products = await response.json();
+
+                if (products.length === 0) {
+                    tbody.innerHTML = '<tr><td colspan="6" style="text-align: center; color: #999;">Товаров нет</td></tr>';
+                    return;
+                }
+
+                let html = '';
+                products.forEach(product => {
+                    const statusBadge = product.is_active 
+                        ? '<span class="badge badge-active">✅ Активен</span>' 
+                        : '<span class="badge badge-inactive">❌ Удален</span>';
+
+                    html += `
+                        <tr>
+                            <td>${product.id}</td>
+                            <td>${product.name}</td>
+                            <td>${Number(product.price).toLocaleString('ru-RU')} ₽</td>
+                            <td>${product.seller_id || '—'}</td>
+                            <td>${statusBadge}</td>
+                            <td>
+                                ${product.is_active 
+                                    ? `<button class="action-btn action-btn-delete" onclick="deleteProductByAdmin(${product.id})">🗑️ Удалить</button>`
+                                    : `<button class="action-btn action-btn-restore" onclick="restoreProduct(${product.id})">↩️ Восстановить</button>`
+                                }
+                            </td>
+                        </tr>
+                    `;
+                });
+
+                tbody.innerHTML = html;
+
+            } catch (error) {
+                console.error('❌ Ошибка загрузки товаров:', error);
+                tbody.innerHTML = '<tr><td colspan="6" style="text-align: center; color: #e74c3c;">Ошибка загрузки</td></tr>';
+            }
+        }
+
+        // ============================================
+        // ЗАГРУЗКА КАТЕГОРИЙ
+        // ============================================
+        async function loadCategories() {
+            const token = getToken();
+            if (!token) return;
+
+            const tbody = document.getElementById('categoriesTableBody');
+            tbody.innerHTML = '<tr><td colspan="4">Загрузка...</td></tr>';
+
+            try {
+                const response = await fetch(`${API_BASE_URL}/categories/`, {
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+
+                if (!response.ok) throw new Error('Ошибка загрузки');
+
+                const categories = await response.json();
+
+                if (categories.length === 0) {
+                    tbody.innerHTML = '<tr><td colspan="4" style="text-align: center; color: #999;">Категорий нет</td></tr>';
+                    return;
+                }
+
+                let html = '';
+                categories.forEach(cat => {
+                    const statusBadge = cat.is_active 
+                        ? '<span class="badge badge-active">✅ Активна</span>' 
+                        : '<span class="badge badge-inactive">❌ Удалена</span>';
+
+                    html += `
+                        <tr>
+                            <td>${cat.id}</td>
+                            <td>${cat.name}</td>
+                            <td>${statusBadge}</td>
+                            <td>
+                                ${cat.is_active 
+                                    ? `<button class="action-btn action-btn-delete" onclick="deleteCategory(${cat.id})">🗑️</button>`
+                                    : `<button class="action-btn action-btn-restore" onclick="restoreCategory(${cat.id})">↩️</button>`
+                                }
+                            </td>
+                        </tr>
+                    `;
+                });
+
+                tbody.innerHTML = html;
+
+            } catch (error) {
+                console.error('❌ Ошибка загрузки категорий:', error);
+                tbody.innerHTML = '<tr><td colspan="4" style="text-align: center; color: #e74c3c;">Ошибка загрузки</td></tr>';
+            }
+        }
+
+        // ============================================
+        // ВСПОМОГАТЕЛЬНЫЕ ФУНКЦИИ
+        // ============================================
+        function getRoleBadge(role) {
+            const badges = {
+                'admin': '<span class="badge badge-admin">👑 Админ</span>',
+                'seller': '<span class="badge badge-seller">🛍️ Продавец</span>',
+                'buyer': '<span class="badge badge-buyer">🛒 Покупатель</span>'
+            };
+            return badges[role] || role;
+        }
+
+        // ============================================
+        // УПРАВЛЕНИЕ ПОЛЬЗОВАТЕЛЯМИ
+        // ============================================
+        function openRoleModal(userId) {
+            const currentUser = getCurrentUser();
+            
+            // Проверяем, не пытается ли админ изменить свою роль
+            if (currentUser && currentUser.id === userId) {
+                alert('⚠️ Вы не можете изменить свою собственную роль');
+                return;
+            }
+            
+            currentUserId = userId;
+            document.getElementById('roleModal').classList.add('active');
+        }
+
+        function closeRoleModal() {
+            document.getElementById('roleModal').classList.remove('active');
+            currentUserId = null;
+        }
+
+        async function saveRole() {
+            if (!currentUserId) return;
+
+            const newRole = document.getElementById('roleSelect').value;
+            const token = getToken();
+
+            try {
+                const response = await fetch(`${API_BASE_URL}/admin/users/${currentUserId}/role?new_role=${newRole}`, {
+                    method: 'PUT',
+                    headers: {
+                        'Authorization': `Bearer ${token}`
+                    }
+                });
+
+                if (response.ok) {
+                    alert('✅ Роль изменена');
+                    closeRoleModal();
+                    loadUsers();
+                    loadStats();
+                } else {
+                    const data = await response.json();
+                    alert(`❌ Ошибка: ${data.detail || 'Не удалось изменить роль'}`);
+                }
+            } catch (error) {
+                console.error('❌ Ошибка:', error);
+                alert('❌ Ошибка соединения с сервером');
+            }
+        }
+
+        // ============================================
+// УПРАВЛЕНИЕ ПОЛЬЗОВАТЕЛЯМИ
+// ============================================
+
+        async function deleteUser(userId) {
+            // Проверяем, не пытается ли админ удалить себя
+            const currentUser = getCurrentUser();
+            if (currentUser && currentUser.id === userId) {
+                alert('⚠️ Вы не можете удалить самого себя');
+                return;
+            }
+            
+            if (!confirm('Вы уверены, что хотите удалить этого пользователя?')) return;
+
+            const token = getToken();
+
+            try {
+                const response = await fetch(`${API_BASE_URL}/admin/users/${userId}`, {
+                    method: 'DELETE',
+                    headers: {
+                        'Authorization': `Bearer ${token}`
+                    }
+                });
+
+                if (response.ok) {
+                    alert('✅ Пользователь удален');
+                    loadUsers();
+                    loadStats();
+                } else {
+                    const data = await response.json();
+                    alert(`❌ Ошибка: ${data.detail || 'Не удалось удалить пользователя'}`);
+                }
+            } catch (error) {
+                console.error('❌ Ошибка:', error);
+                alert('❌ Ошибка соединения с сервером');
+            }
+        }
+
+        // ============================================
+        // ВОССТАНОВЛЕНИЕ ПОЛЬЗОВАТЕЛЯ
+        // ============================================
+        async function restoreUser(userId) {
+            if (!confirm('Восстановить этого пользователя?')) return;
+
+            const token = getToken();
+
+            try {
+                const response = await fetch(`${API_BASE_URL}/admin/users/${userId}/restore`, {
+                    method: 'PUT',
+                    headers: {
+                        'Authorization': `Bearer ${token}`
+                    }
+                });
+
+                if (response.ok) {
+                    alert('✅ Пользователь восстановлен');
+                    loadUsers();
+                    loadStats();
+                } else {
+                    const data = await response.json();
+                    alert(`❌ Ошибка: ${data.detail || 'Не удалось восстановить пользователя'}`);
+                }
+            } catch (error) {
+                console.error('❌ Ошибка:', error);
+                alert('❌ Ошибка соединения с сервером');
+            }
+        }
+
+        // ============================================
+        // УПРАВЛЕНИЕ ТОВАРАМИ (АДМИН)
+        // ============================================
+        async function deleteProductByAdmin(productId) {
+            if (!confirm('Вы уверены, что хотите окончательно удалить этот товар?')) return;
+
+            const token = getToken();
+
+            try {
+                const response = await fetch(`${API_BASE_URL}/admin/products/${productId}`, {
+                    method: 'DELETE',
+                    headers: {
+                        'Authorization': `Bearer ${token}`
+                    }
+                });
+
+                if (response.ok) {
+                    alert('✅ Товар удален!');
+                    loadProducts();
+                    loadStats();
+                } else {
+                    const data = await response.json();
+                    alert(`❌ Ошибка: ${data.detail || 'Не удалось удалить товар'}`);
+                }
+            } catch (error) {
+                console.error('❌ Ошибка:', error);
+                alert('❌ Ошибка соединения с сервером');
+            }
+        }
+
+        // ============================================
+        // ВОССТАНОВЛЕНИЕ ТОВАРА
+        // ============================================
+        async function restoreProduct(productId) {
+            if (!confirm('Восстановить этот товар?')) return;
+
+            const token = getToken();
+
+            try {
+                const response = await fetch(`${API_BASE_URL}/admin/products/${productId}/restore`, {
+                    method: 'PUT',
+                    headers: {
+                        'Authorization': `Bearer ${token}`
+                    }
+                });
+
+                if (response.ok) {
+                    alert('✅ Товар восстановлен');
+                    loadProducts();
+                    loadStats();
+                } else {
+                    const data = await response.json();
+                    alert(`❌ Ошибка: ${data.detail || 'Не удалось восстановить товар'}`);
+                }
+            } catch (error) {
+                console.error('❌ Ошибка:', error);
+                alert('❌ Ошибка соединения с сервером');
+            }
+        }
+
+        // ============================================
+        // УПРАВЛЕНИЕ КАТЕГОРИЯМИ
+        // ============================================
+        function openAddCategoryModal() {
+            document.getElementById('categoryModal').classList.add('active');
+            document.getElementById('categoryName').value = '';
+        }
+
+        function closeCategoryModal() {
+            document.getElementById('categoryModal').classList.remove('active');
+        }
+
+        async function saveCategory() {
+            const name = document.getElementById('categoryName').value.trim();
+            if (!name) {
+                alert('⚠️ Введите название категории');
+                return;
+            }
+
+            const token = getToken();
+
+            try {
+                const response = await fetch(`${API_BASE_URL}/admin/categories?name=${encodeURIComponent(name)}`, {
+                    method: 'POST',
+                    headers: {
+                        'Authorization': `Bearer ${token}`
+                    }
+                });
+
+                if (response.ok) {
+                    alert('✅ Категория создана');
+                    closeCategoryModal();
+                    loadCategories();
+                } else {
+                    const data = await response.json();
+                    alert(`❌ Ошибка: ${data.detail || 'Не удалось создать категорию'}`);
+                }
+            } catch (error) {
+                console.error('❌ Ошибка:', error);
+                alert('❌ Ошибка соединения с сервером');
+            }
+        }
+
+        async function deleteCategory(categoryId) {
+            if (!confirm('Вы уверены, что хотите удалить эту категорию?')) return;
+
+            const token = getToken();
+
+            try {
+                const response = await fetch(`${API_BASE_URL}/admin/categories/${categoryId}`, {
+                    method: 'DELETE',
+                    headers: {
+                        'Authorization': `Bearer ${token}`
+                    }
+                });
+
+                if (response.ok) {
+                    alert('✅ Категория удалена');
+                    loadCategories();
+                } else {
+                    const data = await response.json();
+                    alert(`❌ Ошибка: ${data.detail || 'Не удалось удалить категорию'}`);
+                }
+            } catch (error) {
+                console.error('❌ Ошибка:', error);
+                alert('❌ Ошибка соединения с сервером');
+            }
+        }
+
+        // ============================================
+        // ВОССТАНОВЛЕНИЕ КАТЕГОРИИ
+        // ============================================
+        async function restoreCategory(categoryId) {
+            if (!confirm('Восстановить эту категорию?')) return;
+
+            const token = getToken();
+
+            try {
+                const response = await fetch(`${API_BASE_URL}/admin/categories/${categoryId}/restore`, {
+                    method: 'PUT',
+                    headers: {
+                        'Authorization': `Bearer ${token}`
+                    }
+                });
+
+                if (response.ok) {
+                    alert('✅ Категория восстановлена');
+                    loadCategories();
+                } else {
+                    const data = await response.json();
+                    alert(`❌ Ошибка: ${data.detail || 'Не удалось восстановить категорию'}`);
+                }
+            } catch (error) {
+                console.error('❌ Ошибка:', error);
+                alert('❌ Ошибка соединения с сервером');
+            }
+        }
+
+                        // ============================================
+            // ЗАГРУЗКА ЗАКАЗОВ
+            // ============================================
+            async function loadOrders() {
+                const token = getToken();
+                if (!token) return;
+
+                const tbody = document.getElementById('ordersTableBody');
+                tbody.innerHTML = '<tr><td colspan="6">Загрузка...</td></tr>';
+
+                try {
+                    const response = await fetch(`${API_BASE_URL}/admin/orders?page=1&page_size=100`, {
+                        headers: { 'Authorization': `Bearer ${token}` }
+                    });
+
+                    if (!response.ok) {
+                        if (response.status === 404) {
+                            tbody.innerHTML = '<tr><td colspan="6" style="text-align: center; color: #e74c3c;">Эндпоинт /admin/orders не найден на сервере</td></tr>';
+                            return;
+                        }
+                        throw new Error(`Ошибка ${response.status}`);
+                    }
+
+                    const data = await response.json();
+                    const orders = data.items || [];
+
+                    if (orders.length === 0) {
+                        tbody.innerHTML = '<tr><td colspan="6" style="text-align: center; color: #999;">Заказов нет</td></tr>';
+                        return;
+                    }
+
+                    let html = '';
+                    orders.forEach(order => {
+                        const statusBadge = getOrderStatusBadge(order.status);
+                        const date = formatOrderDate(order.created_at);
+                        const actions = getOrderActions(order);
+                        const client = order.user_email || `ID ${order.user_id}`;
+
+                        html += `
+                            <tr>
+                                <td><strong>#${order.id}</strong></td>
+                                <td>${client}</td>
+                                <td>${date}</td>
+                                <td><strong>${Number(order.total_amount).toLocaleString('ru-RU')} ₽</strong></td>
+                                <td>${statusBadge}</td>
+                                <td>${actions}</td>
+                            </tr>
+                        `;
+                    });
+
+                    tbody.innerHTML = html;
+
+                } catch (error) {
+                    console.error('❌ Ошибка загрузки заказов:', error);
+                    tbody.innerHTML = '<tr><td colspan="6" style="text-align: center; color: #e74c3c;">Ошибка загрузки</td></tr>';
+                }
+            }
+
+            // ============================================
+            // БЕЙДЖ СТАТУСА ЗАКАЗА
+            // ============================================
+            function getOrderStatusBadge(status) {
+                const badges = {
+                    'pending':   '<span class="badge badge-pending">⏳ Собирается</span>',
+                    'ready':     '<span class="badge badge-ready">📦 Готов к выдаче</span>',
+                    'delivered': '<span class="badge badge-delivered">✅ Выдан</span>',
+                    'cancelled': '<span class="badge badge-inactive">❌ Отменён</span>',
+                };
+                return badges[status] || `<span class="badge">${status || '?'}</span>`;
+            }
+
+            // ============================================
+            // ДЕЙСТВИЯ С ЗАКАЗОМ (кнопки)
+            // ============================================
+            function getOrderActions(order) {
+                if (order.status === 'pending') {
+                    return `
+                        <button class="action-btn action-btn-edit"
+                                onclick="changeOrderStatus(${order.id}, 'ready')">
+                            📦 Готов к выдаче
+                        </button>
+                        <button class="action-btn action-btn-delete"
+                                onclick="changeOrderStatus(${order.id}, 'cancelled')">
+                            ❌
+                        </button>
+                    `;
+                }
+
+                if (order.status === 'ready') {
+                    return `
+                        <button class="action-btn action-btn-restore"
+                                onclick="changeOrderStatus(${order.id}, 'delivered')">
+                            ✅ Выдан
+                        </button>
+                        <button class="action-btn action-btn-delete"
+                                onclick="changeOrderStatus(${order.id}, 'cancelled')">
+                            ❌
+                        </button>
+                    `;
+                }
+
+                return '<span style="color:#999; font-size:13px;">—</span>';
+            }
+
+            // ============================================
+            // СМЕНА СТАТУСА ЗАКАЗА
+            // ============================================
+            async function changeOrderStatus(orderId, newStatus) {
+                const labels = {
+                    'ready':     'собран и готов к выдаче',
+                    'delivered': 'выдан клиенту',
+                    'cancelled': 'отменён'
+                };
+
+                if (!confirm(`Подтвердите: заказ #${orderId} будет ${labels[newStatus]}?`)) return;
+
+                const token = getToken();
+                try {
+                    const response = await fetch(`${API_BASE_URL}/orders/${orderId}/status`, {
+                        method: 'PATCH',
+                        headers: {
+                            'Content-Type': 'application/json',
+                            'Authorization': `Bearer ${token}`
+                        },
+                        body: JSON.stringify({ status: newStatus })
+                    });
+
+                    if (response.ok) {
+                        alert(`✅ Статус заказа #${orderId} обновлён`);
+                        loadOrders();
+                    } else {
+                        const data = await response.json().catch(() => ({}));
+                        alert(`❌ Ошибка: ${data.detail || 'Не удалось обновить статус'}`);
+                    }
+                } catch (error) {
+                    console.error('❌ Ошибка:', error);
+                    alert('❌ Ошибка соединения с сервером');
+                }
+            }
+
+            // ============================================
+            // ФОРМАТ ДАТЫ
+            // ============================================
+            function formatOrderDate(isoString) {
+                if (!isoString) return '—';
+                try {
+                    const date = new Date(isoString);
+                    return date.toLocaleDateString('ru-RU', {
+                        day: '2-digit', month: '2-digit', year: 'numeric',
+                        hour: '2-digit', minute: '2-digit'
+                    });
+                } catch { return isoString; }
+            }
+
+
+
+        // ============================================
+        // ИНИЦИАЛИЗАЦИЯ
+        // ============================================
+       document.addEventListener('DOMContentLoaded', async () => {
+            console.log('🚀 Админ-панель загружена');
+            await initAuth();
+
+            const hasAccess = await checkAdminAccess();
+            if (!hasAccess) return;
+
+            await loadStats();
+            await loadUsers();
+            await loadProducts();
+            await loadCategories();
+            await loadOrders();              // ← ДОБАВИТЬ ЭТУ СТРОКУ
+
+            // Периодическое обновление (каждые 30 секунд)
+            setInterval(() => {
+                loadStats();
+            }, 30000);
+        });
+
+        // Закрытие модалок по клику вне
+        document.getElementById('categoryModal').addEventListener('click', (e) => {
+            if (e.target === document.getElementById('categoryModal')) {
+                closeCategoryModal();
+            }
+        });
+
+        document.getElementById('roleModal').addEventListener('click', (e) => {
+            if (e.target === document.getElementById('roleModal')) {
+                closeRoleModal();
+            }
+        });
+    </script>
+</body>
+</html>

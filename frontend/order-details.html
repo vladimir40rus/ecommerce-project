@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Детали заказа - Ecommerce</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;700&family=Mulish:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/order-details.css">
+    <link rel="shortcut icon" href="image/ava.jpg">
+</head>
+<body>
+    <!-- ===== ШАПКА ===== -->
+    <header class="header">
+        <div class="header_container">
+            <nav class="header_nav">
+                <img src="image/logo6.jpg" alt="Логотип" width="200" height="70">
+                <ul class="header_list">
+    <!-- Основные каталоги -->
+    <li class="header__list-item">
+                <a class="header__list-link" href="index.html">Home</a>
+            </li>
+            <li class="header__list-item">
+                <a class="header__list-link" href="apple.html">Apple</a>
+            </li>
+            <li class="header__list-item">
+                <a class="header__list-link" href="samsung.html">Samsung</a>
+            </li>
+            <li class="header__list-item">
+                <a class="header__list-link" href="xiaomi.html">Xiaomi</a>
+            </li>
+
+            <!-- Только для продавца -->
+            <li class="header__list-item" id="sellerMenuItem" style="display:none;">
+                <a class="header__list-link" href="seller/dashboard.html">📦 Мои товары</a>
+            </li>
+
+            <!-- Только для админа -->
+            <li class="header__list-item" id="adminMenuItem" style="display:none;">
+                <a class="header__list-link" href="admin/dashboard.html">⚙️ Админ-панель</a>
+            </li>
+
+            <!-- Только для покупателя: корзина -->
+            <li class="header__list-item" id="cartMenuItem" style="display:none;">
+                <a class="header__list-link" href="cart.html">
+                    🛒 Корзина <span id="cartBadge" style="display:none; background:#ff3b30; color:#fff; font-size:11px; padding:2px 7px; border-radius:10px; margin-left:4px; font-weight:700;"></span>
+                </a>
+            </li>
+
+            <!-- Только для покупателя: заказы -->
+            <li class="header__list-item" id="ordersMenuItem" style="display:none;">
+                <a class="header__list-link" href="orders.html">
+                    📋 Мои заказы <span id="ordersBadge" style="display:none; color:#fff; font-size:11px; padding:2px 7px; border-radius:10px; margin-left:4px; font-weight:700;"></span>
+                </a>
+            </li>
+        </ul>
+                <div id="authSection">
+                    <a class="header__button" href="login.html">АВТОРИЗАЦИЯ</a>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- ===== ОСНОВНОЙ КОНТЕНТ ===== -->
+    <main class="order-details-page">
+        <div class="order-details-container">
+            <!-- Хлебные крошки -->
+            <nav class="breadcrumbs">
+                <a href="index.html">🏠 Главная</a>
+                <span class="separator">/</span>
+                <a href="orders.html">📋 Мои заказы</a>
+                <span class="separator">/</span>
+                <span class="current" id="breadcrumbOrder">Заказ</span>
+            </nav>
+
+            <!-- Контент подгружается JS -->
+            <div id="orderDetailsContent">
+                <div class="order-details-loading">
+                    <div class="order-details-spinner"></div>
+                    <p class="order-details-loading-text">Загрузка заказа...</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="js/auth.js"></script>
+    <script src="js/order-details.js"></script>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', async () => {
+            await initAuth();
+            await initOrderDetails();
+        });
+    </script>
+</body>
+</html>

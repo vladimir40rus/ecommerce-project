@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Товар - Ecommerce</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;700&family=Mulish:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/product.css">
+    <link rel="shortcut icon" href="image/ava.jpg">
+</head>
+<body>
+    <!-- ===== ШАПКА ===== -->
+    <header class="header">
+        <div class="header_container">
+            <nav class="header_nav">
+                <img src="image/logo6.jpg" alt="Логотип" width="200" height="70">
+
+                <ul class="header_list">
+                    <li class="header__list-item">
+                        <a class="header__list-link" href="index.html">Home</a>
+                    </li>
+                    <li class="header__list-item">
+                        <a class="header__list-link" href="apple.html">Apple</a>
+                    </li>
+                    <li class="header__list-item">
+                        <a class="header__list-link" href="samsung.html">Samsung</a>
+                    </li>
+                    <li class="header__list-item">
+                        <a class="header__list-link" href="xiaomi.html">Xiaomi</a>
+                    </li>
+
+                    <li class="header__list-item" id="sellerMenuItem" style="display:none;">
+                        <a class="header__list-link" href="seller/dashboard.html">📦 Мои товары</a>
+                    </li>
+
+                    <li class="header__list-item" id="adminMenuItem" style="display:none;">
+                        <a class="header__list-link" href="admin/dashboard.html">⚙️ Админ-панель</a>
+                    </li>
+
+                    <li class="header__list-item" id="cartMenuItem" style="display:none;">
+                        <a class="header__list-link" href="cart.html">
+                            🛒 Корзина <span id="cartBadge" style="display:none; background:#ff3b30; color:#fff; font-size:11px; padding:2px 7px; border-radius:10px; margin-left:4px; font-weight:700;"></span>
+                        </a>
+                    </li>
+
+                    <li class="header__list-item" id="ordersMenuItem" style="display:none;">
+                        <a class="header__list-link" href="orders.html">
+                            📋 Мои заказы <span id="ordersBadge" style="display:none; color:#fff; font-size:11px; padding:2px 7px; border-radius:10px; margin-left:4px; font-weight:700;"></span>
+                        </a>
+                    </li>
+                </ul>
+
+                <div id="authSection">
+                    <a class="header__button" href="login.html">АВТОРИЗАЦИЯ</a>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- ===== ХЛЕБНЫЕ КРОШКИ ===== -->
+    <nav class="breadcrumbs" id="breadcrumbs">
+        <a href="index.html">🏠 Главная</a>
+        <span class="separator">/</span>
+        <span class="current">Загрузка...</span>
+    </nav>
+
+    <!-- ===== ОСНОВНОЙ КОНТЕНТ ===== -->
+    <main class="product-page">
+        <div class="product-container">
+
+            <!-- Карточка товара -->
+            <div id="productView">
+                <div class="product-loading">
+                    <div class="product-spinner"></div>
+                    <p>Загрузка товара...</p>
+                </div>
+            </div>
+
+            <!-- Секция отзывов -->
+            <section class="reviews-section" id="reviewsSection">
+                <h2 class="reviews-title" id="reviewsTitle">💬 Отзывы</h2>
+                <div id="reviewsContent">
+                    <div class="reviews-loading">Загрузка отзывов...</div>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+   <!-- ===== ФУТЕР ===== -->
+    <footer class="footer">
+        <div class="footer__container">
+            <div class="footer__top">
+
+                <!-- Бренд -->
+                <div class="footer__brand">
+                    <img class="footer__logo" src="image/logo5.jpg" alt="Ecommerce">
+                    <p class="footer__tagline">
+                        
+                        Лучшие смартфоны по доступным ценам.
+                    </p>
+                </div>
+
+                <!-- Контакты -->
+                <div class="footer__col">
+                    <h4 class="footer__col-title">📞 Контакты</h4>
+                    <ul class="footer__list">
+                        <li class="footer__list-item">
+                            <span class="icon">📱</span>
+                            <a href="tel:+79991234567">+7 (999) 123-45-67</a>
+                        </li>
+                        <li class="footer__list-item">
+                            <span class="icon">✉️</span>
+                            <a href="mailto:info@ecommerce.ru">info@ecommerce.ru</a>
+                        </li>
+                        <li class="footer__list-item">
+                            <span class="icon">💬</span>
+                            <a href="https://t.me/ecommerce_support" target="_blank" rel="noopener">
+                                Telegram-поддержка
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Адрес -->
+                <div class="footer__col">
+                    <h4 class="footer__col-title">📍 Адрес</h4>
+                    <ul class="footer__list">
+                        <li class="footer__list-item">
+                            <span class="icon">🏢</span>
+                            <span>ул. Маркса, 45, Обнинск</span>
+                        </li>
+                        <li class="footer__list-item">
+                            <span class="icon">📦</span>
+                            <span>Пункт выдачи заказов</span>
+                        </li>
+                        
+                    </ul>
+                </div>
+
+                <!-- Часы работы -->
+                <div class="footer__col">
+                    <h4 class="footer__col-title">🕒 Часы работы</h4>
+                    <div class="footer__hours">
+                        <div class="footer__hours-row">
+                            <span class="day">Пр–Вс:</span>
+                            <span>10:00–20:00</span>
+                        </div>
+                        
+                        
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Нижняя полоса -->
+            <div class="footer__bottom">
+                <div>© 2026 Ecommerce. Все права защищены.</div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/auth.js"></script>
+    <script src="js/product.js"></script>
+</body>
+</html>

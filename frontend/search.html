@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Поиск по сайту - Ecommerce</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;700&family=Mulish:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/apple.css">
+    <link rel="shortcut icon" href="image/ava.jpg">
+</head>
+<body>
+    <!-- ===== ШАПКА (с полем глобального поиска) ===== -->
+    <header class="header">
+        <div class="header_container">
+            <nav class="header_nav">
+                <img src="image/logo6.jpg" alt="Логотип" width="200" height="70">
+
+                <ul class="header_list">
+                    <li class="header__list-item"><a class="header__list-link" href="index.html">Home</a></li>
+                    <li class="header__list-item"><a class="header__list-link" href="apple.html">Apple</a></li>
+                    <li class="header__list-item"><a class="header__list-link" href="samsung.html">Samsung</a></li>
+                    <li class="header__list-item"><a class="header__list-link" href="xiaomi.html">Xiaomi</a></li>
+
+                    <li class="header__list-item" id="sellerMenuItem" style="display:none;">
+                        <a class="header__list-link" href="seller/dashboard.html">📦 Мои товары</a>
+                    </li>
+                    <li class="header__list-item" id="adminMenuItem" style="display:none;">
+                        <a class="header__list-link" href="admin/dashboard.html">⚙️ Админ-панель</a>
+                    </li>
+                    <li class="header__list-item" id="cartMenuItem" style="display:none;">
+                        <a class="header__list-link" href="cart.html">
+                            🛒 Корзина <span id="cartBadge" style="display:none; background:#ff3b30; color:#fff; font-size:11px; padding:2px 7px; border-radius:10px; margin-left:4px; font-weight:700;"></span>
+                        </a>
+                    </li>
+                    <li class="header__list-item" id="ordersMenuItem" style="display:none;">
+                        <a class="header__list-link" href="orders.html">
+                            📋 Мои заказы <span id="ordersBadge" style="display:none; color:#fff; font-size:11px; padding:2px 7px; border-radius:10px; margin-left:4px; font-weight:700;"></span>
+                        </a>
+                    </li>
+                </ul>
+
+                <div id="authSection">
+                    <a class="header__button" href="login.html">АВТОРИЗАЦИЯ</a>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- ===== ХЛЕБНЫЕ КРОШКИ ===== -->
+    <nav class="breadcrumbs">
+        <a href="index.html">🏠 Главная</a>
+        <span class="separator">/</span>
+        <span class="current">🔍 Поиск</span>
+    </nav>
+
+    <!-- ===== ОСНОВНОЙ КОНТЕНТ ===== -->
+    <main class="apple-page">
+        <div class="apple-container">
+
+            <div class="apple-header">
+                <h1 class="apple-title">🔍 Результаты <span>поиска</span></h1>
+                <div class="apple-count" id="productCount">Загрузка...</div>
+            </div>
+
+            <!-- ПАНЕЛЬ ФИЛЬТРОВ -->
+            <div class="catalog-filters">
+                <input type="text" id="searchInput" placeholder="🔍 Поиск по названию..."
+                       onkeyup="if(event.key === 'Enter') applySearch()">
+                <input type="number" id="minPrice" placeholder="Цена от" min="0"
+                       onkeyup="if(event.key === 'Enter') applySearch()">
+                <input type="number" id="maxPrice" placeholder="Цена до" min="0"
+                       onkeyup="if(event.key === 'Enter') applySearch()">
+                <select id="inStockSelect" onchange="applySearch()">
+                    <option value="">Все товары</option>
+                    <option value="true">✅ Только в наличии</option>
+                    <option value="false">❌ Только без остатка</option>
+                </select>
+                <button class="btn-search" onclick="applySearch()">🔍 Найти</button>
+                <button class="btn-reset" onclick="resetFilters()">❌ Сбросить</button>
+                <div class="active-filters" id="activeFilters"></div>
+            </div>
+
+            <div class="apple-grid" id="appleGrid">
+                <div class="apple-loading">
+                    <div class="apple-spinner"></div>
+                    <p class="apple-loading-text">Поиск товаров...</p>
+                </div>
+            </div>
+
+            <!-- ПАГИНАЦИЯ -->
+            <div class="pagination-container" id="paginationContainer">
+                <button id="prevBtn" onclick="changePage('prev')">◀ Назад</button>
+                <span class="page-info" id="pageInfo">Страница 1 из 1</span>
+                <button id="nextBtn" onclick="changePage('next')">Вперёд ▶</button>
+                <select class="page-size-select" id="pageSizeSelect" onchange="changePageSize(this.value)">
+                    <option value="8">8</option>
+                    <option value="12">12</option>
+                    <option value="20" selected>20</option>
+                    <option value="50">50</option>
+                </select>
+                <span class="total-info" id="totalInfo">Всего: 0</span>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- ===== ФУТЕР ===== -->
+    <footer class="footer">
+        <div class="footer__container">
+            <div class="footer__top">
+                <div class="footer__brand">
+                    <img class="footer__logo" src="image/logo6.jpg" alt="Ecommerce">
+                    <p class="footer__tagline">Искусственный интеллект у тебя в кармане. Лучшие смартфоны по доступным ценам.</p>
+                </div>
+                <div class="footer__col">
+                    <h4 class="footer__col-title">📞 Контакты</h4>
+                    <ul class="footer__list">
+                        <li class="footer__list-item"><span class="icon">📱</span><a href="tel:+79991234567">+7 (999) 123-45-67</a></li>
+                        <li class="footer__list-item"><span class="icon">✉️</span><a href="mailto:info@ecommerce.ru">info@ecommerce.ru</a></li>
+                    </ul>
+                </div>
+                <div class="footer__col">
+                    <h4 class="footer__col-title">📍 Адрес</h4>
+                    <ul class="footer__list">
+                        <li class="footer__list-item"><span class="icon">🏢</span><span>ул. Ленина, 10, Москва</span></li>
+                    </ul>
+                </div>
+                <div class="footer__col">
+                    <h4 class="footer__col-title">🕒 Часы работы</h4>
+                    <div class="footer__hours">
+                        <div class="footer__hours-row"><span class="day">Пн–Пт:</span><span>10:00–20:00</span></div>
+                        <div class="footer__hours-row"><span class="day">Сб:</span><span>10:00–18:00</span></div>
+                        <div class="footer__hours-row"><span class="day">Вс:</span><span>выходной</span></div>
+                    </div>
+                </div>
+            </div>
+            <div class="footer__bottom">
+                <div>© 2026 Ecommerce. Все права защищены.</div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/auth.js"></script>
+
+    <script>
+        // ============================================
+        // СОСТОЯНИЕ
+        // ============================================
+        let currentPage = 1;
+        let pageSize = 20;
+        let totalItems = 0;
+        let totalPages = 0;
+        let products = [];
+
+        // Внимание: убираем CATEGORY_ID! Ищем по всем.
+        let currentFilters = {
+            search: '',
+            min_price: '',
+            max_price: '',
+            in_stock: ''
+        };
+
+        // ============================================
+        // ЗАГРУЗКА ТОВАРОВ (БЕЗ category_id)
+        // ============================================
+        async function loadProducts() {
+            const grid = document.getElementById('appleGrid');
+            const paginationContainer = document.getElementById('paginationContainer');
+
+            grid.innerHTML = `
+                <div class="apple-loading" style="grid-column: 1/-1;">
+                    <div class="apple-spinner"></div>
+                    <p class="apple-loading-text">Поиск товаров...</p>
+                </div>
+            `;
+            paginationContainer.style.opacity = '0.5';
+
+            try {
+                const params = new URLSearchParams({
+                    page: currentPage,
+                    page_size: pageSize,
+                });
+
+                // Если поиска нет вообще — показываем все товары (можно и пустоту)
+                if (currentFilters.search)    params.append('search', currentFilters.search);
+                if (currentFilters.min_price) params.append('min_price', currentFilters.min_price);
+                if (currentFilters.max_price) params.append('max_price', currentFilters.max_price);
+                if (currentFilters.in_stock)  params.append('in_stock', currentFilters.in_stock);
+
+                const response = await fetch(`${API_BASE_URL}/products/?${params.toString()}`);
+                if (!response.ok) throw new Error(`Ошибка ${response.status}`);
+
+                const data = await response.json();
+                products = data.items || [];
+                totalItems = data.total || 0;
+                currentPage = data.page || 1;
+                pageSize = data.page_size || 20;
+                totalPages = Math.ceil(totalItems / pageSize);
+
+                updateCount();
+                renderProducts(products);
+                updatePagination();
+                renderActiveFilters();
+
+                paginationContainer.style.opacity = '1';
+                paginationContainer.style.pointerEvents = 'auto';
+            } catch (error) {
+                console.error('❌ Ошибка:', error);
+                grid.innerHTML = `<div class="apple-error"><p>Ошибка: ${error.message}</p></div>`;
+            }
+        }
+
+        // ============================================
+        // ОТОБРАЖЕНИЕ КАРТОЧЕК
+        // ============================================
+        function renderProducts(products) {
+            const grid = document.getElementById('appleGrid');
+
+            if (!products || products.length === 0) {
+                grid.innerHTML = `
+                    <div class="apple-empty" style="grid-column: 1/-1;">
+                        <span class="apple-empty-icon">📦</span>
+                        <p class="apple-empty-text">Ничего не найдено по запросу "${escapeHtml(currentFilters.search)}"</p>
+                    </div>
+                `;
+                return;
+            }
+
+            const user = getCurrentUser();
+            const userRole = user ? user.role : 'guest';
+
+            const cardsHtml = products.map(product => {
+                const inStock = product.stock > 0;
+                const formattedPrice = Number(product.price).toLocaleString('ru-RU');
+
+                let imageUrl = 'image/no-image.png';
+                if (product.image_url && product.image_url !== 'string' && product.image_url !== 'null') {
+                    if (product.image_url.startsWith('/media/')) imageUrl = `${API_BASE_URL}${product.image_url}`;
+                    else if (product.image_url.startsWith('http')) imageUrl = product.image_url;
+                    else imageUrl = `${API_BASE_URL}/media/products/${product.image_url}`;
+                }
+
+                let buttonHtml = '';
+                if (userRole === 'seller') {
+                    buttonHtml = `<div style="text-align:center; padding:10px; color:#999; border:2px dashed #e8ecf1; border-radius:10px;">🔒 Только для покупателей</div>`;
+                } else if (!inStock) {
+                    buttonHtml = `<button class="apple-btn apple-btn-primary" disabled style="background:#ccc;">❌ Нет в наличии</button>`;
+                } else if (!user) {
+                    buttonHtml = `<a href="login.html" class="apple-btn apple-btn-primary" style="display:block; text-align:center; text-decoration:none; background:#f39c12;">🔑 Войти</a>`;
+                } else {
+                    buttonHtml = `<button class="apple-btn apple-btn-primary" onclick="addToCart(${product.id})">🛒 Купить</button>`;
+                }
+
+                let ratingHtml = product.rating > 0 
+                    ? `<div class="apple-card-rating">${renderStarsMini(product.rating)} <span class="apple-card-rating-value">${Number(product.rating).toFixed(1)}</span></div>`
+                    : `<div class="apple-card-rating-empty">☆ Нет отзывов</div>`;
+
+                return `
+                    <div class="apple-card" data-id="${product.id}">
+                        <a href="product.html?id=${product.id}" class="apple-card-image-link">
+                            <img class="apple-card-image" src="${imageUrl}" alt="${escapeHtml(product.name)}" loading="lazy" onerror="this.src='image/no-image.png'">
+                        </a>
+                        <div class="apple-card-body">
+                            <a href="product.html?id=${product.id}" class="apple-card-name-link">
+                                <h3 class="apple-card-name">${escapeHtml(product.name)}</h3>
+                            </a>
+                            <p class="apple-card-description">${escapeHtml(product.description || 'Описание отсутствует')}</p>
+                            ${ratingHtml}
+                            <div class="apple-card-meta">
+                                <span class="apple-card-price">${formattedPrice} <span class="currency">₽</span></span>
+                                <span class="apple-card-stock">${inStock ? `✅ В наличии (${product.stock})` : '❌ Нет'}</span>
+                            </div>
+                            <div class="apple-card-actions">${buttonHtml}</div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            grid.innerHTML = cardsHtml;
+        }
+
+        // ============================================
+        // ПОИСК И ФИЛЬТРЫ
+        // ============================================
+        function applySearch() {
+            currentFilters.search    = document.getElementById('searchInput').value.trim();
+            currentFilters.min_price = document.getElementById('minPrice').value.trim();
+            currentFilters.max_price = document.getElementById('maxPrice').value.trim();
+            currentFilters.in_stock  = document.getElementById('inStockSelect').value;
+
+            if (currentFilters.min_price && currentFilters.max_price) {
+                if (Number(currentFilters.min_price) > Number(currentFilters.max_price)) {
+                    alert('⚠️ «Цена от» больше «Цена до»');
+                    return;
+                }
+            }
+
+            currentPage = 1;
+            loadProducts();
+        }
+
+        function resetFilters() {
+            document.getElementById('searchInput').value = '';
+            document.getElementById('minPrice').value = '';
+            document.getElementById('maxPrice').value = '';
+            document.getElementById('inStockSelect').value = '';
+            currentFilters = { search: '', min_price: '', max_price: '', in_stock: '' };
+            currentPage = 1;
+            loadProducts();
+        }
+
+        function removeFilter(key) {
+            if (key === 'search')    { document.getElementById('searchInput').value = ''; currentFilters.search = ''; }
+            if (key === 'min_price') { document.getElementById('minPrice').value = ''; currentFilters.min_price = ''; }
+            if (key === 'max_price') { document.getElementById('maxPrice').value = ''; currentFilters.max_price = ''; }
+            if (key === 'in_stock')  { document.getElementById('inStockSelect').value = ''; currentFilters.in_stock = ''; }
+            currentPage = 1;
+            loadProducts();
+        }
+
+        function renderActiveFilters() {
+            const container = document.getElementById('activeFilters');
+            const tags = [];
+            if (currentFilters.search)    tags.push(`<span class="active-filter-tag">🔍 «${escapeHtml(currentFilters.search)}» <button onclick="removeFilter('search')">✕</button></span>`);
+            if (currentFilters.min_price) tags.push(`<span class="active-filter-tag">💰 от ${currentFilters.min_price} ₽ <button onclick="removeFilter('min_price')">✕</button></span>`);
+            if (currentFilters.max_price) tags.push(`<span class="active-filter-tag">💰 до ${currentFilters.max_price} ₽ <button onclick="removeFilter('max_price')">✕</button></span>`);
+            if (currentFilters.in_stock)  tags.push(`<span class="active-filter-tag">${currentFilters.in_stock === 'true' ? '✅ В наличии' : '❌ Без остатка'} <button onclick="removeFilter('in_stock')">✕</button></span>`);
+            container.innerHTML = tags.length > 0 ? `<span style="font-weight:600;">Фильтры:</span> ${tags.join('')}` : '';
+        }
+
+        // ============================================
+        // ПАГИНАЦИЯ
+        // ============================================
+        function updatePagination() {
+            document.getElementById('prevBtn').disabled = currentPage <= 1;
+            document.getElementById('nextBtn').disabled = currentPage >= totalPages;
+            document.getElementById('pageInfo').textContent = `Страница ${currentPage} из ${totalPages || 1}`;
+            document.getElementById('totalInfo').textContent = `Всего: ${totalItems}`;
+            document.getElementById('pageSizeSelect').value = pageSize;
+        }
+
+        function changePage(direction) {
+            if (direction === 'prev' && currentPage > 1) currentPage--;
+            else if (direction === 'next' && currentPage < totalPages) currentPage++;
+            else return;
+
+            window.scrollTo({ top: document.querySelector('.apple-container').offsetTop - 20, behavior: 'smooth' });
+            loadProducts();
+        }
+
+        function changePageSize(newSize) {
+            pageSize = parseInt(newSize);
+            currentPage = 1;
+            loadProducts();
+        }
+
+        function updateCount() {
+            const countEl = document.getElementById('productCount');
+            let word = 'товаров';
+            if (totalItems === 1) word = 'товар';
+            else if (totalItems >= 2 && totalItems <= 4) word = 'товара';
+            countEl.textContent = totalItems > 0 ? `Найдено: ${totalItems} ${word}` : 'Ничего не найдено';
+        }
+
+        // ============================================
+        // КОРЗИНА
+        // ============================================
+        async function addToCart(productId) {
+            const user = getCurrentUser();
+            const token = getToken();
+
+            if (!token || !user) { window.location.href = 'login.html'; return; }
+            if (user.role === 'seller') { alert('Продавцы не могут покупать'); return; }
+
+            const product = products.find(p => p.id === productId);
+            if (!product) { alert('Товар не найден'); return; }
+            if (product.stock <= 0) { alert('Нет в наличии'); return; }
+
+            const btn = document.querySelector(`.apple-card[data-id="${productId}"] .apple-btn-primary`);
+            const originalText = btn ? btn.innerHTML : '';
+            if (btn) { btn.disabled = true; btn.innerHTML = '⏳...'; }
+
+            try {
+                const response = await fetch(`${API_BASE_URL}/cart/items`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
+                    body: JSON.stringify({ product_id: productId, quantity: 1 })
+                });
+
+                if (response.ok || response.status === 201) {
+                    if (btn) {
+                        btn.innerHTML = '✅ В корзине';
+                        btn.style.background = '#34c759';
+                        setTimeout(() => { btn.innerHTML = '🛒 Купить'; btn.style.background = ''; btn.disabled = false; }, 2000);
+                    }
+                    updateHeaderCartBadge();
+                } else {
+                    throw new Error('Ошибка добавления');
+                }
+            } catch (error) {
+                alert('Не удалось добавить: ' + error.message);
+                if (btn) { btn.innerHTML = originalText; btn.disabled = false; }
+            }
+        }
+
+        // ============================================
+        // ВСПОМОГАТЕЛЬНЫЕ
+        // ============================================
+        function renderStarsMini(rating) {
+            const value = Number(rating) || 0;
+            let html = '<span class="stars">';
+            for (let i = 1; i <= 5; i++) {
+                const diff = value - (i - 1);
+                const fillColor = diff >= 1 ? '#f5a623' : diff >= 0.25 ? '#f5a623' : '#e0e0e0';
+                html += `<svg viewBox="0 0 24 24"><path fill="${fillColor}" d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>`;
+            }
+            return html + '</span>';
+        }
+
+        function escapeHtml(str) {
+            const div = document.createElement('div');
+            div.textContent = str == null ? '' : str;
+            return div.innerHTML;
+        }
+
+        // ============================================
+        // ИНИЦИАЛИЗАЦИЯ (с чтением ?q= из URL)
+        // ============================================
+        document.addEventListener('DOMContentLoaded', async () => {
+            await initAuth();
+
+            // Читаем поисковый запрос из URL, если пришли с шапки
+            const params = new URLSearchParams(window.location.search);
+            const urlQuery = params.get('q');
+            if (urlQuery) {
+                document.getElementById('searchInput').value = urlQuery;
+                currentFilters.search = urlQuery;
+            }
+
+            currentPage = 1;
+            await loadProducts();
+        });
+    </script>
+</body>
+</html>

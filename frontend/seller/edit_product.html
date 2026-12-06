@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Редактировать товар</title>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;700&family=Mulish:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/apple.css">
+    <link rel="shortcut icon" href="../image/ava.jpg">
+    <style>
+        .product-form-page { padding: 40px 0; background: #f8f9fa; min-height: 100vh; }
+        .product-form-container { max-width: 600px; margin: 0 auto; padding: 0 20px; }
+        .product-form-card { background: white; border-radius: 16px; padding: 35px; box-shadow: 0 4px 20px rgba(0,0,0,0.06); }
+        .product-form-card h1 { font-size: 28px; font-weight: 700; color: #1a1a2e; margin-bottom: 5px; }
+        .product-form-card .subtitle { color: #999; margin-bottom: 25px; }
+        .form-group { margin-bottom: 20px; }
+        .form-group label { display: block; font-weight: 600; color: #333; margin-bottom: 5px; font-size: 14px; }
+        .form-group input, .form-group textarea, .form-group select {
+            width: 100%; padding: 12px 15px; border: 2px solid #e8ecf1; border-radius: 10px;
+            font-size: 16px; transition: border-color 0.3s; font-family: inherit;
+        }
+        .form-group input:focus, .form-group textarea:focus, .form-group select:focus {
+            border-color: #3498db; outline: none;
+        }
+        .form-group textarea { resize: vertical; min-height: 80px; }
+        .form-group .hint { font-size: 12px; color: #999; margin-top: 4px; }
+        .form-group .image-preview { margin-top: 10px; max-width: 200px; border-radius: 10px; overflow: hidden; border: 2px solid #e8ecf1; }
+        .form-group .image-preview img { width: 100%; height: auto; display: block; }
+        .form-group .current-image { margin-top: 10px; display: flex; align-items: center; gap: 15px; flex-wrap: wrap; }
+        .form-group .current-image img { width: 80px; height: 80px; object-fit: cover; border-radius: 8px; border: 2px solid #e8ecf1; }
+        .form-actions { display: flex; gap: 15px; margin-top: 25px; }
+        .form-actions .btn { padding: 12px 35px; border: none; border-radius: 10px; font-size: 16px; font-weight: 600; cursor: pointer; transition: all 0.3s; text-decoration: none; text-align: center; }
+        .btn-submit { background: #3498db; color: white; }
+        .btn-submit:hover { background: #2980b9; transform: translateY(-2px); box-shadow: 0 4px 15px rgba(52, 152, 219, 0.3); }
+        .btn-submit:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
+        .btn-cancel { background: #e8ecf1; color: #333; }
+        .btn-cancel:hover { background: #d5d9e0; }
+        .message { padding: 12px 15px; border-radius: 10px; margin-bottom: 15px; display: none; }
+        .message.success { display: block; background: #d5f5e3; color: #1a7a42; border: 1px solid #a9dfbf; }
+        .message.error { display: block; background: #fadbd8; color: #922b21; border: 1px solid #f5b7b1; }
+        .loading-state { text-align: center; padding: 40px; color: #999; }
+        @media (max-width: 480px) {
+            .product-form-card { padding: 20px; }
+            .form-actions { flex-direction: column; }
+            .form-actions .btn { width: 100%; }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="header_container">
+            <nav class="header_nav">
+                <img src="../image/logo6.jpg" alt="Логотип" width="200" height="70">
+                <ul class="header_list">
+                    <li class="header__list-item">
+                        <a class="header__list-link" href="../index.html">Home</a>
+                    </li>
+                    <li class="header__list-item">
+                        <a class="header__list-link" href="../apple.html">Apple</a>
+                    </li>
+                    <li class="header__list-item">
+                        <a class="header__list-link" href="../samsung.html">Samsung</a>
+                    </li>
+                    <li class="header__list-item">
+                        <a class="header__list-link" href="../xiaomi.html">Xiaomi</a>
+                    </li>
+
+                    <!-- Только для продавца -->
+                    <li class="header__list-item" id="sellerMenuItem" style="display:none;">
+                        <a class="header__list-link" href="dashboard.html">📦 Мои товары</a>
+                    </li>
+
+                    <!-- Только для админа -->
+                    <li class="header__list-item" id="adminMenuItem" style="display:none;">
+                        <a class="header__list-link" href="../admin/dashboard.html">⚙️ Админ-панель</a>
+                    </li>
+
+                    <!-- Только для покупателя -->
+                    <li class="header__list-item" id="cartMenuItem" style="display:none;">
+                        <a class="header__list-link" href="../cart.html">
+                            🛒 Корзина <span id="cartBadge" style="display:none; background:#ff3b30; color:#fff; font-size:11px; padding:2px 7px; border-radius:10px; margin-left:4px; font-weight:700;"></span>
+                        </a>
+                    </li>
+
+                    <li class="header__list-item" id="ordersMenuItem" style="display:none;">
+                        <a class="header__list-link" href="../orders.html">
+                            📋 Мои заказы <span id="ordersBadge" style="display:none; color:#fff; font-size:11px; padding:2px 7px; border-radius:10px; margin-left:4px; font-weight:700;"></span>
+                        </a>
+                    </li>
+                </ul>
+                <div id="authSection">
+                    <a class="header__button" href="../login.html">АВТОРИЗАЦИЯ</a>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <main class="product-form-page">
+        <div class="product-form-container">
+            <div class="product-form-card">
+                <h1>✏️ Редактировать товар</h1>
+                <p class="subtitle">Измените информацию о товаре</p>
+
+                <div id="message" class="message"></div>
+                <div id="loadingState" class="loading-state">⏳ Загрузка товара...</div>
+
+                <form id="editProductForm" style="display: none;" enctype="multipart/form-data">
+                    <input type="hidden" id="productId">
+
+                    <div class="form-group">
+                        <label for="name">Название товара *</label>
+                        <input type="text" id="name" name="name" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="description">Описание</label>
+                        <textarea id="description" name="description"></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="price">Цена (₽) *</label>
+                        <input type="number" id="price" name="price" required step="0.01" min="0">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="stock">Количество на складе *</label>
+                        <input type="number" id="stock" name="stock" required min="0">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="category_id">Категория *</label>
+                        <select id="category_id" name="category_id" required>
+                            <option value="">Выберите категорию</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Текущее изображение</label>
+                        <div class="current-image" id="currentImageContainer">
+                            <img id="currentImage" src="#" alt="Текущее изображение">
+                            <span style="color: #999; font-size: 13px;">Оставьте поле пустым, чтобы сохранить текущее изображение</span>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="image">Заменить изображение</label>
+                        <input type="file" id="image" name="image" accept="image/*">
+                        <div class="hint">Поддерживаются JPG, PNG, WebP. Максимум 2 МБ</div>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-submit" id="submitBtn">💾 Сохранить</button>
+                        <a href="dashboard.html" class="btn btn-cancel">Отмена</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <script src="../js/auth.js"></script>
+    <script>
+        // ⚠️ НЕ ОБЪЯВЛЯЕМ API_BASE_URL - она уже есть в auth.js
+
+        const form = document.getElementById('editProductForm');
+        const loadingState = document.getElementById('loadingState');
+        const message = document.getElementById('message');
+        const submitBtn = document.getElementById('submitBtn');
+        const categorySelect = document.getElementById('category_id');
+        const productIdInput = document.getElementById('productId');
+
+        function getProductIdFromUrl() {
+            const params = new URLSearchParams(window.location.search);
+            return params.get('id');
+        }
+
+        async function loadCategories() {
+            try {
+                const response = await fetch(`${API_BASE_URL}/categories/`);
+                if (!response.ok) throw new Error('Ошибка загрузки категорий');
+                const categories = await response.json();
+
+                categories.forEach(cat => {
+                    const option = document.createElement('option');
+                    option.value = cat.id;
+                    option.textContent = cat.name;
+                    categorySelect.appendChild(option);
+                });
+            } catch (error) {
+                console.error('❌ Ошибка загрузки категорий:', error);
+            }
+        }
+
+        async function loadProduct(productId) {
+            const token = getToken();
+            if (!token) {
+                showMessage('⚠️ Вы не авторизованы', 'error');
+                return;
+            }
+
+            try {
+                const response = await fetch(`${API_BASE_URL}/products/${productId}`, {
+                    headers: {
+                        'Authorization': `Bearer ${token}`
+                    }
+                });
+
+                if (!response.ok) {
+                    throw new Error(`Ошибка ${response.status}`);
+                }
+
+                const product = await response.json();
+
+                productIdInput.value = product.id;
+                document.getElementById('name').value = product.name || '';
+                document.getElementById('description').value = product.description || '';
+                document.getElementById('price').value = product.price || '';
+                document.getElementById('stock').value = product.stock || 0;
+                document.getElementById('category_id').value = product.category_id || '';
+
+                const currentImage = document.getElementById('currentImage');
+                if (product.image_url) {
+                    const imageUrl = product.image_url.startsWith('/media/') 
+                        ? `${API_BASE_URL}${product.image_url}` 
+                        : product.image_url;
+                    currentImage.src = imageUrl;
+                } else {
+                    currentImage.src = '../image/no-image.png';
+                }
+
+                loadingState.style.display = 'none';
+                form.style.display = 'block';
+
+            } catch (error) {
+                console.error('❌ Ошибка загрузки товара:', error);
+                loadingState.innerHTML = `
+                    <p>⚠️ Не удалось загрузить товар</p>
+                    <button onclick="location.reload()" 
+                            style="margin-top: 15px; padding: 10px 30px; background: #3498db; color: white; border: none; border-radius: 8px; cursor: pointer;">
+                        🔄 Попробовать снова
+                    </button>
+                `;
+            }
+        }
+
+        form.addEventListener('submit', async function(e) {
+            e.preventDefault();
+
+            const token = getToken();
+            if (!token) {
+                showMessage('⚠️ Вы не авторизованы', 'error');
+                return;
+            }
+
+            const productId = productIdInput.value;
+
+            const formData = new FormData();
+            formData.append('name', document.getElementById('name').value);
+            formData.append('description', document.getElementById('description').value || '');
+            formData.append('price', document.getElementById('price').value);
+            formData.append('stock', document.getElementById('stock').value);
+            formData.append('category_id', document.getElementById('category_id').value);
+            
+            const imageFile = document.getElementById('image').files[0];
+            if (imageFile) {
+                formData.append('image', imageFile);
+            }
+
+            submitBtn.textContent = '⏳ Сохранение...';
+            submitBtn.disabled = true;
+            hideMessage();
+
+            try {
+                const response = await fetch(`${API_BASE_URL}/products/${productId}`, {
+                    method: 'PUT',
+                    headers: {
+                        'Authorization': `Bearer ${token}`
+                    },
+                    body: formData
+                });
+
+                const data = await response.json();
+
+                if (response.ok) {
+                    showMessage('✅ Товар успешно обновлен!', 'success');
+                    setTimeout(() => {
+                        window.location.href = 'dashboard.html';
+                    }, 1500);
+                } else {
+                    showMessage(`❌ Ошибка: ${data.detail || 'Не удалось обновить товар'}`, 'error');
+                }
+            } catch (error) {
+                console.error('❌ Ошибка:', error);
+                showMessage('❌ Ошибка соединения с сервером', 'error');
+            } finally {
+                submitBtn.textContent = '💾 Сохранить';
+                submitBtn.disabled = false;
+            }
+        });
+
+        function showMessage(text, type) {
+            message.textContent = text;
+            message.className = 'message ' + type;
+        }
+
+        function hideMessage() {
+            message.className = 'message';
+            message.textContent = '';
+        }
+
+        document.addEventListener('DOMContentLoaded', async () => {
+            console.log('🚀 Страница редактирования товара загружена');
+            await initAuth();
+
+            const productId = getProductIdFromUrl();
+            if (!productId) {
+                loadingState.innerHTML = '<p>⚠️ ID товара не указан</p>';
+                return;
+            }
+
+            await loadCategories();
+            await loadProduct(productId);
+        });
+    </script>
+</body>
+</html>

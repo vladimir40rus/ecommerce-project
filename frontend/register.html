@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/register.css">
+    <link rel="stylesheet" href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css">
+    <title>Регистрация</title>
+</head>
+<body>
+    <div class="wrapper">
+        <form id="registerForm">
+            <h1>Регистрация</h1>
+            <p class="subtitle">Создайте аккаунт для покупок</p>
+            
+            <div id="successMessage" class="success-message">
+                ✅ Аккаунт успешно создан! Перенаправление...
+            </div>
+
+            <div id="errorMessage" class="error-message">
+                ⚠️ Ошибка регистрации
+            </div>
+
+            <!-- Email -->
+            <div class="input-box">
+                <i class='bx bxs-envelope'></i>
+                <input type="email" id="email" placeholder="Email" required>
+            </div>
+
+            <!-- Пароль с глазом -->
+            <div class="input-box">
+                <i class='bx bxs-lock-alt'></i>
+                <input type="password" id="password" placeholder="Пароль" required minlength="6">
+                <i class='bx bx-show password-toggle' id="togglePassword" style="right: 50px; cursor: pointer;"></i>
+            </div>
+            <div class="password-hint">🔑 Минимум 6 символов</div>
+
+            <!-- Подтверждение пароля с глазом -->
+            <div class="input-box">
+                <i class='bx bxs-lock-alt'></i>
+                <input type="password" id="confirmPassword" placeholder="Подтвердите пароль" required>
+                <i class='bx bx-show password-toggle' id="toggleConfirmPassword" style="right: 50px; cursor: pointer;"></i>
+            </div>
+
+            <!-- Выбор роли (КАСТОМНЫЙ СЕЛЕКТ) -->
+            <div class="input-box custom-select" id="roleBox">
+                <i class='bx bxs-user-badge select-icon'></i>
+                <div class="custom-select-trigger" id="roleTrigger">
+                    <span class="select-text" id="selectedRoleText">🛒 Покупатель</span>
+                    <span class="select-arrow">▼</span>
+                </div>
+                <div class="custom-select-options" id="roleOptions">
+                    <div class="custom-select-option selected" data-value="buyer">🛒 Покупатель</div>
+                    <div class="custom-select-option" data-value="seller">🛍️ Продавец</div>
+                </div>
+                <input type="hidden" id="role" value="buyer">
+            </div>
+
+            <button type="submit" class="btn" id="registerBtn">Зарегистрироваться</button>
+            
+            <div class="register-link">
+                <p>Уже есть аккаунт? <a href="login.html">Войти</a></p>
+            </div>
+        </form>
+    </div>
+
+    <script>
+        // ============================================
+        // НАСТРОЙКИ
+        // ============================================
+        const API_BASE_URL = 'http://127.0.0.1:8000';
+
+        const registerForm = document.getElementById('registerForm');
+        const emailInput = document.getElementById('email');
+        const passwordInput = document.getElementById('password');
+        const confirmPasswordInput = document.getElementById('confirmPassword');
+        const errorMessage = document.getElementById('errorMessage');
+        const successMessage = document.getElementById('successMessage');
+        const registerBtn = document.getElementById('registerBtn');
+
+        // ============================================
+        // ГЛАЗ ДЛЯ ПОКАЗА/СКРЫТИЯ ПАРОЛЯ
+        // ============================================
+        
+        // Для поля "Пароль"
+        const togglePassword = document.getElementById('togglePassword');
+        togglePassword.addEventListener('click', function() {
+            const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+            passwordInput.setAttribute('type', type);
+            this.classList.toggle('bx-show');
+            this.classList.toggle('bx-hide');
+        });
+
+        // Для поля "Подтверждение пароля"
+        const toggleConfirmPassword = document.getElementById('toggleConfirmPassword');
+        toggleConfirmPassword.addEventListener('click', function() {
+            const type = confirmPasswordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+            confirmPasswordInput.setAttribute('type', type);
+            this.classList.toggle('bx-show');
+            this.classList.toggle('bx-hide');
+        });
+
+        // ============================================
+        // КАСТОМНЫЙ СЕЛЕКТ
+        // ============================================
+        const trigger = document.getElementById('roleTrigger');
+        const options = document.getElementById('roleOptions');
+        const selectedText = document.getElementById('selectedRoleText');
+        const roleInput = document.getElementById('role');
+        const arrow = trigger.querySelector('.select-arrow');
+
+        trigger.addEventListener('click', (e) => {
+            e.stopPropagation();
+            options.classList.toggle('show');
+            arrow.classList.toggle('open');
+            trigger.classList.toggle('active');
+        });
+
+        document.querySelectorAll('.custom-select-option').forEach(option => {
+            option.addEventListener('click', () => {
+                const value = option.dataset.value;
+                const text = option.textContent;
+                
+                selectedText.textContent = text;
+                roleInput.value = value;
+                
+                document.querySelectorAll('.custom-select-option').forEach(o => {
+                    o.classList.remove('selected');
+                });
+                option.classList.add('selected');
+                
+                options.classList.remove('show');
+                arrow.classList.remove('open');
+                trigger.classList.remove('active');
+            });
+        });
+
+        document.addEventListener('click', () => {
+            options.classList.remove('show');
+            arrow.classList.remove('open');
+            trigger.classList.remove('active');
+        });
+
+        // ============================================
+        // ОТПРАВКА ФОРМЫ
+        // ============================================
+        registerForm.addEventListener('submit', async (event) => {
+            event.preventDefault();
+
+            const email = emailInput.value.trim();
+            const password = passwordInput.value;
+            const confirmPassword = confirmPasswordInput.value;
+            const role = roleInput.value;
+
+            if (!email) {
+                showError('Введите email');
+                return;
+            }
+
+            if (password.length < 6) {
+                showError('Пароль должен содержать минимум 6 символов');
+                return;
+            }
+
+            if (password !== confirmPassword) {
+                showError('Пароли не совпадают');
+                return;
+            }
+
+            hideError();
+            hideSuccess();
+
+            registerBtn.textContent = '⏳ Регистрация...';
+            registerBtn.disabled = true;
+
+            try {
+                const response = await fetch(`${API_BASE_URL}/users/`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        email: email,
+                        password: password,
+                        role: role
+                    })
+                });
+
+                const data = await response.json();
+
+                if (response.ok) {
+                    console.log('✅ Пользователь создан:', data);
+                    showSuccess('Аккаунт успешно создан! Перенаправление...');
+                    
+                    setTimeout(() => {
+                        window.location.href = 'login.html';
+                    }, 2000);
+                    
+                } else {
+                    console.error('❌ Ошибка:', data);
+                    
+                    if (response.status === 409) {
+                        showError('Пользователь с таким email уже существует');
+                    } else {
+                        showError(data.detail || 'Ошибка регистрации. Попробуйте другой email.');
+                    }
+                }
+
+            } catch (error) {
+                console.error('❌ Ошибка соединения:', error);
+                showError('Ошибка соединения с сервером. Проверьте, запущен ли бэкенд.');
+            } finally {
+                registerBtn.textContent = 'Зарегистрироваться';
+                registerBtn.disabled = false;
+            }
+        });
+
+        // ============================================
+        // ВСПОМОГАТЕЛЬНЫЕ ФУНКЦИИ
+        // ============================================
+
+        function showError(message) {
+            errorMessage.textContent = '⚠️ ' + message;
+            errorMessage.classList.add('show');
+            successMessage.classList.remove('show');
+        }
+
+        function hideError() {
+            errorMessage.classList.remove('show');
+        }
+
+        function showSuccess(message) {
+            successMessage.textContent = '✅ ' + message;
+            successMessage.classList.add('show');
+            errorMessage.classList.remove('show');
+        }
+
+        function hideSuccess() {
+            successMessage.classList.remove('show');
+        }
+
+        // ============================================
+        // ПРОВЕРКА АВТОРИЗАЦИИ
+        // ============================================
+        document.addEventListener('DOMContentLoaded', () => {
+            const token = localStorage.getItem('access_token') || sessionStorage.getItem('access_token');
+            
+            if (token) {
+                window.location.href = 'index.html';
+            }
+
+            console.log('🚀 Страница регистрации загружена');
+            console.log('📡 API URL:', API_BASE_URL);
+        });
+    </script>
+</body>
+</html>

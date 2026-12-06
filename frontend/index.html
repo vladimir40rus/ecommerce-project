@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ecommerce - Главная</title>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;700&family=Mulish:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="shortcut icon" href="image/ava.jpg">
+</head>
+<body>
+    <!-- ===== ШАПКА ===== -->
+    <header class="header">
+        <div class="header_container">
+            <nav class="header_nav">
+                <img src="image/logo6.jpg" alt="Логотип" width="200" height="70">
+                
+                <form class="header-search" onsubmit="event.preventDefault(); window.location.href='search.html?q=' + encodeURIComponent(this.querySelector('input').value.trim());">
+                <input type="text" placeholder="🔍 Поиск..." aria-label="Поиск по сайту">
+                </form>
+
+                <ul class="header_list">
+                    <!-- Основные каталоги -->
+                    <li class="header__list-item">
+                        <a class="header__list-link active" href="index.html">Home</a>
+                    </li>
+                    <li class="header__list-item">
+                        <a class="header__list-link" href="apple.html">Apple</a>
+                    </li>
+                    <li class="header__list-item">
+                        <a class="header__list-link" href="samsung.html">Samsung</a>
+                    </li>
+                    <li class="header__list-item">
+                        <a class="header__list-link" href="xiaomi.html">Xiaomi</a>
+                    </li>
+
+                    <!-- Только для продавца -->
+                    <li class="header__list-item" id="sellerMenuItem" style="display:none;">
+                        <a class="header__list-link" href="seller/dashboard.html">📦 Мои товары</a>
+                    </li>
+
+                    <!-- Только для админа -->
+                    <li class="header__list-item" id="adminMenuItem" style="display:none;">
+                        <a class="header__list-link" href="admin/dashboard.html">⚙️ Админ-панель</a>
+                    </li>
+
+                    <!-- Только для покупателя: корзина -->
+                    <li class="header__list-item" id="cartMenuItem" style="display:none;">
+                        <a class="header__list-link" href="cart.html">
+                            🛒 Корзина <span id="cartBadge" style="display:none; background:#ff3b30; color:#fff; font-size:11px; padding:2px 7px; border-radius:10px; margin-left:4px; font-weight:700;"></span>
+                        </a>
+                    </li>
+
+                    <!-- Только для покупателя: заказы -->
+                    <li class="header__list-item" id="ordersMenuItem" style="display:none;">
+                        <a class="header__list-link" href="orders.html">
+                            📋 Мои заказы <span id="ordersBadge" style="display:none; color:#fff; font-size:11px; padding:2px 7px; border-radius:10px; margin-left:4px; font-weight:700;"></span>
+                        </a>
+                    </li>
+                </ul>
+
+                <div id="authSection">
+                    <a class="header__button" href="login.html">АВТОРИЗАЦИЯ</a>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- ===== ОСНОВНОЙ КОНТЕНТ ===== -->
+    <main>
+        <!-- HERO -->
+        <section class="hero">
+            <div class="hero__container">
+                <div class="hero__content">
+                    <div class="hero__text">
+                        <h1 class="hero__title">Galaxy Z Fold 8</h1>
+                        <p class="hero__desc">Искусственный интеллект у тебя в кармане</p>
+                    </div>
+                    <div class="hero__buttons">
+                        <a href="product.html?id=39" class="hero__button">Купить</a>
+                        <a href="#features" class="hero__scroll-link">Характеристики ↓</a>
+                    </div>
+                </div>
+                <img class="hero__image" src="image/z8.png" alt="Смартфон Galaxy Z Fold 8">
+            </div>
+        </section>
+
+        <!-- FEATURES -->
+        <section id="features" class="features">
+            <div class="features__container">
+                <div class="features__content">
+                    <h2 class="features__title">Характеристики</h2>
+                    <ul class="features__list">
+                        <li class="features__item">
+                            <span class="features__icon">📱</span>
+                            <span class="features__text">7.6-дюймовый складной экран</span>
+                        </li>
+                        <li class="features__item">
+                            <span class="features__icon">⚡</span>
+                            <span class="features__text">Процессор Snapdragon 8 Gen 3</span>
+                        </li>
+                        <li class="features__item">
+                            <span class="features__icon">📷</span>
+                            <span class="features__text">Камера 200 МП</span>
+                        </li>
+                        <li class="features__item">
+                            <span class="features__icon">🔋</span>
+                            <span class="features__text">Батарея 5000 мАч</span>
+                        </li>
+                        <li class="features__item">
+                            <span class="features__icon">💾</span>
+                            <span class="features__text">Память 512 ГБ</span>
+                        </li>
+                    </ul>
+                </div>
+                <img class="features__image" src="image/samsz8_2.png" alt="Galaxy Z Fold 8 характеристики">
+            </div>
+        </section>
+    </main>
+<!-- ===== ФУТЕР ===== -->
+    <footer class="footer">
+        <div class="footer__container">
+            <div class="footer__top">
+
+                <!-- Бренд -->
+                <div class="footer__brand">
+                    <img class="footer__logo" src="image/logo5.jpg" alt="Ecommerce">
+                    <p class="footer__tagline">
+                        
+                        Лучшие смартфоны по доступным ценам.
+                    </p>
+                </div>
+
+                <!-- Контакты -->
+                <div class="footer__col">
+                    <h4 class="footer__col-title">📞 Контакты</h4>
+                    <ul class="footer__list">
+                        <li class="footer__list-item">
+                            <span class="icon">📱</span>
+                            <a href="tel:+79991234567">+7 (999) 123-45-67</a>
+                        </li>
+                        <li class="footer__list-item">
+                            <span class="icon">✉️</span>
+                            <a href="mailto:info@ecommerce.ru">info@ecommerce.ru</a>
+                        </li>
+                        <li class="footer__list-item">
+                            <span class="icon">💬</span>
+                            <a href="https://t.me/ecommerce_support" target="_blank" rel="noopener">
+                                Telegram-поддержка
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Адрес -->
+                <div class="footer__col">
+                    <h4 class="footer__col-title">📍 Адрес</h4>
+                    <ul class="footer__list">
+                        <li class="footer__list-item">
+                            <span class="icon">🏢</span>
+                            <span>ул. Маркса, 45, Обнинск</span>
+                        </li>
+                        <li class="footer__list-item">
+                            <span class="icon">📦</span>
+                            <span>Пункт выдачи заказов</span>
+                        </li>
+                        
+                    </ul>
+                </div>
+
+                <!-- Часы работы -->
+                <div class="footer__col">
+                    <h4 class="footer__col-title">🕒 Часы работы</h4>
+                    <div class="footer__hours">
+                        <div class="footer__hours-row">
+                            <span class="day">Пн–Вс:</span>
+                            <span>10:00–20:00</span>
+                        </div>
+                        
+                        
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Нижняя полоса -->
+            <div class="footer__bottom">
+                <div>© 2026 Ecommerce. Все права защищены.</div>
+            </div>
+        </div>
+    </footer>
+    <!-- ===== JAVASCRIPT ===== -->
+    <script src="js/auth.js"></script>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', async () => {
+            await initAuth();
+            console.log('🚀 Главная страница загружена');
+        });
+    </script>
+
+    
+
+</body>
+</html>
