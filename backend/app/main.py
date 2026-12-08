@@ -19,7 +19,7 @@ app.add_middleware(
     allow_origins=[
         "http://127.0.0.1:5500",     # VS Code Live Server
         "http://localhost:5500",     # VS Code Live Server
-        "http://ecommerce-project-production-73f65226.up.railway.app"
+        "http://front-production-2b0761de.up.railway.app"
         "http://127.0.0.1:3000",     # Альтернативный порт
         "http://localhost:3000",     # Альтернативный порт
         "http://127.0.0.1:8000",     # Ваш бэкенд
