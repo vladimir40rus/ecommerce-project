@@ -2,7 +2,7 @@
 // AUTH.JS - Управление авторизацией (v2)
 // ============================================
 
-const API_BASE_URL = 'http://backend-production-ded9535a.up.railway.app';
+const API_BASE_URL = 'https://backend-production-ded9535a.up.railway.app';
 
 // ============================================
 // ПОЛУЧЕНИЕ ДАННЫХ ПОЛЬЗОВАТЕЛЯ
