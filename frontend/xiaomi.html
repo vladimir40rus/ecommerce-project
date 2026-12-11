@@ -500,13 +500,13 @@
         }
 
         function resetFilters() {
-            // document.getElementById('searchInput').value = '';
+           
             document.getElementById('minPrice').value = '';
             document.getElementById('maxPrice').value = '';
             document.getElementById('inStockSelect').value = '';
 
             currentFilters = {
-                search: '',
+                
                 min_price: '',
                 max_price: '',
                 in_stock: ''
@@ -517,7 +517,7 @@
         }
 
         function removeFilter(key) {
-            // if (key === 'search')    { document.getElementById('searchInput').value = '';   currentFilters.search = ''; }
+            
             if (key === 'min_price') { document.getElementById('minPrice').value = '';       currentFilters.min_price = ''; }
             if (key === 'max_price') { document.getElementById('maxPrice').value = '';       currentFilters.max_price = ''; }
             if (key === 'in_stock')  { document.getElementById('inStockSelect').value = '';  currentFilters.in_stock = ''; }
@@ -532,12 +532,7 @@
 
             const tags = [];
 
-            if (currentFilters.search) {
-                tags.push(`<span class="active-filter-tag">
-                    🔍 «${escapeHtml(currentFilters.search)}»
-                    <button onclick="removeFilter('search')" title="Убрать">✕</button>
-                </span>`);
-            }
+            
             if (currentFilters.min_price) {
                 tags.push(`<span class="active-filter-tag">
                     💰 от ${currentFilters.min_price} ₽
