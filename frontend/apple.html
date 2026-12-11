@@ -91,7 +91,7 @@
                     <option value="true">✅ Только в наличии</option>
                     <option value="false">❌ Только без остатка</option>
                 </select>
-                <button class="btn-search" onclick="applyFilters()">🔍 Применить</button>
+                <button class="btn-search" onclick="applyFilters()">🔍 Найти</button>
                 <button class="btn-reset" onclick="resetFilters()">❌ Сбросить</button>
                 <div class="active-filters" id="activeFilters"></div>
             </div>
@@ -468,8 +468,8 @@
         // ФИЛЬТРЫ И ПОИСК
         // ============================================
 
-        function applySearch() {
-            currentFilters.search    = document.getElementById('searchInput').value.trim();
+        function applyFilters() {
+            // currentFilters.search    = document.getElementById('searchInput').value.trim();
             currentFilters.min_price = document.getElementById('minPrice').value.trim();
             currentFilters.max_price = document.getElementById('maxPrice').value.trim();
             currentFilters.in_stock  = document.getElementById('inStockSelect').value;
@@ -486,7 +486,7 @@
         }
 
         function resetFilters() {
-            document.getElementById('searchInput').value = '';
+            // document.getElementById('searchInput').value = '';
             document.getElementById('minPrice').value = '';
             document.getElementById('maxPrice').value = '';
             document.getElementById('inStockSelect').value = '';

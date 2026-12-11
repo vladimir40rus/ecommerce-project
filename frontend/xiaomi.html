@@ -483,7 +483,7 @@
         // ============================================
 
         function applySearch() {
-            currentFilters.search    = document.getElementById('searchInput').value.trim();
+            // currentFilters.search    = document.getElementById('searchInput').value.trim();
             currentFilters.min_price = document.getElementById('minPrice').value.trim();
             currentFilters.max_price = document.getElementById('maxPrice').value.trim();
             currentFilters.in_stock  = document.getElementById('inStockSelect').value;
@@ -500,7 +500,7 @@
         }
 
         function resetFilters() {
-            document.getElementById('searchInput').value = '';
+            // document.getElementById('searchInput').value = '';
             document.getElementById('minPrice').value = '';
             document.getElementById('maxPrice').value = '';
             document.getElementById('inStockSelect').value = '';
@@ -517,7 +517,7 @@
         }
 
         function removeFilter(key) {
-            if (key === 'search')    { document.getElementById('searchInput').value = '';   currentFilters.search = ''; }
+            // if (key === 'search')    { document.getElementById('searchInput').value = '';   currentFilters.search = ''; }
             if (key === 'min_price') { document.getElementById('minPrice').value = '';       currentFilters.min_price = ''; }
             if (key === 'max_price') { document.getElementById('maxPrice').value = '';       currentFilters.max_price = ''; }
             if (key === 'in_stock')  { document.getElementById('inStockSelect').value = '';  currentFilters.in_stock = ''; }

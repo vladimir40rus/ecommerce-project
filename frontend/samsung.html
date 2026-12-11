@@ -256,7 +256,7 @@
                     page_size: pageSize,
                 });
 
-                if (currentFilters.search)    params.append('search', currentFilters.search);
+                // if (currentFilters.search)    params.append('search', currentFilters.search);
                 if (currentFilters.min_price) params.append('min_price', currentFilters.min_price);
                 if (currentFilters.max_price) params.append('max_price', currentFilters.max_price);
                 if (currentFilters.in_stock)  params.append('in_stock', currentFilters.in_stock);
@@ -483,7 +483,7 @@
         // ФИЛЬТРЫ И ПОИСК
         // ============================================
 
-        function applySearch() {
+        function applyFilters() {
             currentFilters.search    = document.getElementById('searchInput').value.trim();
             currentFilters.min_price = document.getElementById('minPrice').value.trim();
             currentFilters.max_price = document.getElementById('maxPrice').value.trim();
@@ -501,7 +501,7 @@
         }
 
         function resetFilters() {
-            document.getElementById('searchInput').value = '';
+            // document.getElementById('searchInput').value = '';
             document.getElementById('minPrice').value = '';
             document.getElementById('maxPrice').value = '';
             document.getElementById('inStockSelect').value = '';
