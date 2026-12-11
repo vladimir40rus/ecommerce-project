@@ -82,25 +82,15 @@
             <!-- ===== ПАНЕЛЬ ФИЛЬТРОВ ===== -->
             <div class="catalog-filters">
                 
-                <input type="number"
-                       id="minPrice"
-                       placeholder="Цена от"
-                       min="0"
-                       onkeyup="if(event.key === 'Enter') applySearch()">
-
-                <input type="number"
-                       id="maxPrice"
-                       placeholder="Цена до"
-                       min="0"
-                       onkeyup="if(event.key === 'Enter') applySearch()">
-
-                <select id="inStockSelect" onchange="applySearch()">
+                <input type="number" id="minPrice" placeholder="Цена от" min="0" onkeyup="if(event.key === 'Enter') applyFilters()">
+                <input type="number" id="maxPrice" placeholder="Цена до" min="0" onkeyup="if(event.key === 'Enter') applyFilters()">
+                <select id="inStockSelect" onchange="applyFilters()">
                     <option value="">Все товары</option>
                     <option value="true">✅ Только в наличии</option>
                     <option value="false">❌ Только без остатка</option>
                 </select>
 
-                <button class="btn-search" onclick="applySearch()">🔍 Найти</button>
+                <button class="btn-search" onclick="applyFilters()">🔍 Найти</button>
                 <button class="btn-reset" onclick="resetFilters()">❌ Сбросить</button>
 
                 <div class="active-filters" id="activeFilters"></div>
@@ -482,8 +472,8 @@
         // ФИЛЬТРЫ И ПОИСК
         // ============================================
 
-        function applySearch() {
-            // currentFilters.search    = document.getElementById('searchInput').value.trim();
+        function applyFilters() {
+            
             currentFilters.min_price = document.getElementById('minPrice').value.trim();
             currentFilters.max_price = document.getElementById('maxPrice').value.trim();
             currentFilters.in_stock  = document.getElementById('inStockSelect').value;
